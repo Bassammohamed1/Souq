@@ -1,4 +1,4 @@
-name: Aflamak - CI/CD
+name: Souq - CI/CD
 
 on:
   push:
