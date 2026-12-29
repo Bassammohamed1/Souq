@@ -1,11 +1,10 @@
-﻿using DomainLayer.Models;
+using DomainLayer.Models;
+using DomainLayer.Models.Cart_Orders;
 using DomainLayer.Models.Chat;
 using DomainLayer.Models.Wishing_List;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Souq.Models.Cart_Orders;
-
 
 namespace InfrastructureLayer.Data
 {
@@ -39,17 +38,22 @@ namespace InfrastructureLayer.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
+            // Configure Identity table names to match existing database schema
+            modelBuilder.Entity<AppUser>().ToTable("Users");
+            modelBuilder.Entity<IdentityRole>().ToTable("Roles");
+            modelBuilder.Entity<IdentityUserClaim<string>>().ToTable("UserClaims");
+            modelBuilder.Entity<IdentityUserLogin<string>>().ToTable("UserLogins");
+            modelBuilder.Entity<IdentityUserToken<string>>().ToTable("UserTokens");
+            modelBuilder.Entity<IdentityRoleClaim<string>>().ToTable("RoleClaims");
+            modelBuilder.Entity<IdentityUserRole<string>>().ToTable("UserRoles");
+
             modelBuilder.Entity<Item>().UseTpcMappingStrategy();
 
             modelBuilder.Entity<CategoryDepartments>().HasKey(k => new { k.DepartmentId, k.CategoryId });
             modelBuilder.Entity<CategoryDepartments>().HasOne(d => d.Department).WithMany(x => x.CategoryDepartments).HasForeignKey(x => x.DepartmentId);
             modelBuilder.Entity<CategoryDepartments>().HasOne(d => d.Category).WithMany(x => x.CategoryDepartments).HasForeignKey(x => x.CategoryId);
-
-            modelBuilder.Entity<IdentityUserLogin<string>>().HasKey(k => new { k.LoginProvider, k.ProviderKey });
-            modelBuilder.Entity<IdentityUserRole<string>>().HasKey(p => new { p.UserId, p.RoleId });
-            modelBuilder.Entity<IdentityUserToken<string>>().HasKey(p => new { p.UserId, p.Name, p.LoginProvider });
-
-
         }
     }
 }

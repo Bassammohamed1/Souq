@@ -2,7 +2,7 @@
 
 namespace PresentationLayer.ViewModels
 {
-    public class VideoGameViewModel 
+    public class VideoGameViewModel
     {
         public int? Id { get; set; }
         public string? Name { get; set; }
@@ -21,6 +21,7 @@ namespace PresentationLayer.ViewModels
         public IEnumerable<VideoGameViewModel>? RelatedVideoGames { get; set; }
         public IEnumerable<VideoGameViewModel>? SimilarPriceVideoGames { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

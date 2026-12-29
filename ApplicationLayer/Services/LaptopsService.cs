@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.Laptops.GetById(id);
         }
 
-        public IEnumerable<Laptop> GetLaptops(int pageNumber, int pageSize)
+        public async Task<IEnumerable<Laptop>> GetLaptops(int pageNumber, int pageSize)
         {
-            return _unitOfWork.Laptops.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.Laptops.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(Laptop laptop)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await laptop.clientFile.CopyToAsync(stream);
             laptop.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.Laptops.Add(laptop);
+            var addedLaptop = await _unitOfWork.Laptops.Add(laptop);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedLaptop is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await laptop.clientFile.CopyToAsync(stream);
             laptop.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.Laptops.Update(laptop);
+            var updatedLaptop = _unitOfWork.Laptops.Update(laptop);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedLaptop is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(Laptop laptop)
         {
-            var result = _unitOfWork.Laptops.Delete(laptop);
+            var deletedLaptop = _unitOfWork.Laptops.Delete(laptop);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedLaptop is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<LaptopDTO> GetLaptopsWithRelatedOnes()
+        public async Task<ItemDTO<LaptopDTO>> GetLaptopsWithRelatedOnes()
         {
-            var laptopsCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<Laptop>();
+            var laptopsCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<Laptop>();
 
             var discountedLaptops = _servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<Laptop>(1, 10, "ID", false).ToList().
                 Select(l => new LaptopDTO
@@ -365,7 +365,7 @@ namespace ApplicationLayer.Services
 
             if (laptop != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Laptops", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Laptops");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "Laptops")).Count();
 
@@ -373,8 +373,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "Laptops");
 
-                var similarPriceLaptops = (await _unitOfWork.Laptops.GetAll())
-                    .Where(l => l.Price == laptop.Price || Math.Abs(l.Price - laptop.Price) <= 1000)
+                var similarPriceLaptops = (await _unitOfWork.Laptops.GetAllByPredicate(l => l.Price == laptop.Price || Math.Abs(l.Price - laptop.Price) <= 1000))
                     .Select(l => new LaptopDTO
                     {
                         Id = l.ID,
@@ -397,8 +396,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedLaptops = (await _unitOfWork.Laptops.GetAll())
-                    .Where(l => l.CategoryId == laptop.CategoryId).Take(10)
+                var relatedLaptops = (await _unitOfWork.Laptops.GetAllByPredicate(1, 10, l => l.CategoryId == laptop.CategoryId))
                     .Select(l => new LaptopDTO
                     {
                         Id = l.ID,
@@ -421,7 +419,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Electronics", laptop.Category?.Name, laptop.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Electronics", laptop.Category?.Name, laptop.ID);
 
                 var discountValue = string.Empty;
 
@@ -456,7 +454,8 @@ namespace ApplicationLayer.Services
                     CategoryName = laptop.Category.Name,
                     RelatedLaptops = relatedLaptops,
                     SimilarPriceLaptops = similarPriceLaptops,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -480,7 +479,7 @@ namespace ApplicationLayer.Services
 
             if (Laptop != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Laptops", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Laptops");
 
                 if (comments.Any())
                 {

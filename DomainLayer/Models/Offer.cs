@@ -1,11 +1,13 @@
 ﻿using DomainLayer.Enums;
 using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DomainLayer.Models
 {
     public class Offer
     {
+        [Key]
         public int ID { get; set; }
         public OfferType OfferType { get; set; }
         public string? DepartmentName { get; set; }

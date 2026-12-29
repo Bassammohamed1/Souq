@@ -20,9 +20,8 @@ namespace ApplicationLayer.Services
 
         public async Task<AdminChatDTO> GetAdminChats(string currentUserID)
         {
-            var usersIDs = (await _unitOfWork.Chats.GetAll())
+            var usersIDs = (await _unitOfWork.Chats.GetAllByPredicate(cm => cm.ReceiverId == currentUserID))
                 .DistinctBy(cm => cm.SenderId)
-                .Where(cm => cm.ReceiverId == currentUserID)
                 .Select(cm => cm.SenderId);
 
             List<UsersChatsCountDTO> usersChatCounts = new List<UsersChatsCountDTO>();
@@ -32,8 +31,7 @@ namespace ApplicationLayer.Services
                 var userChatVM = new UsersChatsCountDTO()
                 {
                     User = await _userManager.FindByIdAsync(id),
-                    ChatCount = (await _unitOfWork.Chats.GetAll())
-                    .Where(cm => cm.SenderId == id && cm.ReceiverId == currentUserID && !cm.IsRead).Count()
+                    ChatCount = (await _unitOfWork.Chats.GetAllByPredicate(cm => cm.SenderId == id && cm.ReceiverId == currentUserID && !cm.IsRead)).Count()
                 };
 
                 usersChatCounts.Add(userChatVM);
@@ -44,9 +42,8 @@ namespace ApplicationLayer.Services
 
         public async Task<IQueryable<ChatMessage>> GetChatMessages(string senderID, string receiverID)
         {
-            var chatMessages = (await _unitOfWork.Chats.GetAll())
-                .Where(cm => cm.SenderId == senderID && cm.ReceiverId == receiverID
-                || cm.SenderId == receiverID && cm.ReceiverId == senderID)
+            var chatMessages = (await _unitOfWork.Chats.GetAllByPredicate(cm => cm.SenderId == senderID && cm.ReceiverId == receiverID
+                || cm.SenderId == receiverID && cm.ReceiverId == senderID))
                 .OrderBy(cm => cm.MessageDate).AsQueryable();
 
             return chatMessages.Any() ? chatMessages : Enumerable.Empty<ChatMessage>().AsQueryable();

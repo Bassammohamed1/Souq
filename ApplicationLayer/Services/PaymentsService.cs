@@ -1,9 +1,9 @@
 ﻿using ApplicationLayer.Interfaces.ServicesInterfaces;
 using DomainLayer.Interfaces;
 using DomainLayer.Models;
+using DomainLayer.Models.Cart_Orders;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Souq.Models.Cart_Orders;
 using Stripe.Checkout;
 
 namespace ApplicationLayer.Services
@@ -39,6 +39,7 @@ namespace ApplicationLayer.Services
 
             var order = await _servicesInstanceProvider.GetOrdersServiceInstance().GetUserCurrentOrder(userID);
             var orderID = order.ID;
+
             var totalPrice = order.OrderDetails.Sum(od => od.Price * od.Quantity);
             order.TotalPrice = totalPrice;
 
@@ -53,6 +54,7 @@ namespace ApplicationLayer.Services
 
             await _servicesInstanceProvider.GetOrdersServiceInstance().SetOrderPaymentMethodAndStatus(orderID, "COD", 3);
             await _servicesInstanceProvider.GetCartServiceInstance().EmptyCart();
+
             await _unitOfWork.Commit();
 
             await _emailSender.SendEmailAsync(user.Email, "Order Confirmation",
@@ -78,6 +80,7 @@ namespace ApplicationLayer.Services
 
             var order = await _servicesInstanceProvider.GetOrdersServiceInstance().GetUserCurrentOrder(userID);
             var orderID = order.ID;
+
             var totalPrice = order.OrderDetails.Sum(od => od.Price * od.Quantity);
             order.TotalPrice = totalPrice;
 
@@ -97,6 +100,7 @@ namespace ApplicationLayer.Services
             {
                 await _servicesInstanceProvider.GetOrdersServiceInstance().SetOrderPaymentMethodAndStatus(orderID, method, 1);
                 await _servicesInstanceProvider.GetCartServiceInstance().EmptyCart();
+
                 await _unitOfWork.Commit();
 
                 await _emailSender.SendEmailAsync(user.Email, "Order Confirmation",
@@ -124,6 +128,7 @@ namespace ApplicationLayer.Services
 
                 await _servicesInstanceProvider.GetOrdersServiceInstance().SetOrderPaymentMethodAndStatus(orderID, "Stripe", 1);
                 await _servicesInstanceProvider.GetCartServiceInstance().EmptyCart();
+
                 await _unitOfWork.Commit();
 
                 await _emailSender.SendEmailAsync(user.Email, "Order Confirmation",

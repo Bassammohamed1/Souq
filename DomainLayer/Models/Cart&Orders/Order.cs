@@ -1,11 +1,12 @@
 ﻿using DomainLayer.Enums;
-using DomainLayer.Models;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Souq.Models.Cart_Orders
+namespace DomainLayer.Models.Cart_Orders
 {
     public class Order
     {
+        [Key]
         public int ID { get; set; }
         [ForeignKey(nameof(UserID))]
         public string UserID { get; set; }

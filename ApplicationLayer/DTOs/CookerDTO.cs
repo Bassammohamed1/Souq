@@ -32,6 +32,7 @@ namespace ApplicationLayer.DTOs
         public IEnumerable<CookerDTO>? RelatedCookers { get; set; }
         public IEnumerable<CookerDTO>? SimilarPriceCookers { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

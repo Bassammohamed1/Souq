@@ -369,7 +369,10 @@
                         <p>@comment.Value</p>
                     </div>
                 }
-                <a class="more-reviews" asp-action="AllPhoneComments" asp-route-id="@Model.Id">See more reviews &gt;</a>
+                if (Model.CommentsCount > 2)
+                {
+                    <a class="more-reviews" asp-action="AllAirConditionerComments" asp-route-id="@Model.Id">See more reviews &gt;</a>
+                }
 
                 <a class="btn details-button ms-5" asp-controller="UserInteractions" asp-action="Comment" asp-route-itemId="@Model.Id" asp-route-itemType="AirConditioners">Write a customer Comment </a>
             }

@@ -1,6 +1,7 @@
 ﻿using ApplicationLayer.DTOs;
 using ApplicationLayer.Interfaces.ServicesInterfaces;
 using DomainLayer.Interfaces;
+using DomainLayer.Models;
 using DomainLayer.Models.Wishing_List;
 using X.PagedList.Extensions;
 
@@ -25,7 +26,7 @@ namespace ApplicationLayer.Services
 
             if (!string.IsNullOrEmpty(userId))
             {
-                var userWishingList = await _unitOfWork.WishLists.GetUserWishingList(userId);
+                var userWishingList = await _unitOfWork.WishLists.GetByPredicate(wl => wl.UserId == userId);
 
                 if (userWishingList is null)
                 {
@@ -41,8 +42,7 @@ namespace ApplicationLayer.Services
                         ItemType = itemType,
                         WishingListId = wishingList.Id
                     };
-                    await _unitOfWork.WishLists.AddWishingListDetails(wishingListDetails);
-
+                    await _unitOfWork.WishListDetails.Add(wishingListDetails);
 
                     await _unitOfWork.Commit();
                 }
@@ -54,7 +54,8 @@ namespace ApplicationLayer.Services
                         ItemType = itemType,
                         WishingListId = userWishingList.Id
                     };
-                    await _unitOfWork.WishLists.AddWishingListDetails(wishingListDetails);
+
+                    await _unitOfWork.WishListDetails.Add(wishingListDetails);
                     await _unitOfWork.Commit();
                 }
 
@@ -70,16 +71,17 @@ namespace ApplicationLayer.Services
 
             if (!string.IsNullOrEmpty(userId))
             {
-                var userWishingList = await _unitOfWork.WishLists.GetUserWishingList(userId);
+                var userWishingList = await _unitOfWork.WishLists.GetByPredicate(wl => wl.UserId == userId);
 
-                var wishingListDetails = await _unitOfWork.WishLists.GetUserWishingListDetails(userWishingList.Id, itemId, itemType);
+                var wishingListDetails = await _unitOfWork.WishListDetails.GetByPredicate(wd => wd.WishingListId == userWishingList.Id && wd.ItemId == itemId && wd.ItemType == itemType);
 
                 if (userWishingList is not null && wishingListDetails is not null)
                 {
-                    _unitOfWork.WishLists.RemoveWishingListDetails(wishingListDetails);
-                    await _unitOfWork.Commit();
+                    var deletedWishList = _unitOfWork.WishListDetails.Delete(wishingListDetails);
+                    var result = await _unitOfWork.Commit();
 
-                    return await TotalItemsInWishingList();
+                    return deletedWishList is not null && result > 0 ? await TotalItemsInWishingList()
+                        : throw new InvalidOperationException("Failed to remove item from wish list.");
                 }
                 else
                     throw new InvalidOperationException();
@@ -92,11 +94,11 @@ namespace ApplicationLayer.Services
         {
             var userId = _userService.GetUserId();
 
-            var userWishingList = await _unitOfWork.WishLists.GetUserWishingList(userId);
+            var userWishingList = await _unitOfWork.WishLists.GetByPredicate(wl => wl.UserId == userId);
 
             if (userWishingList is not null)
             {
-                var totalItemsCount = _unitOfWork.WishLists.GetUserWishingListDetails(userId).Count();
+                var totalItemsCount = (await _unitOfWork.WishListDetails.GetAllByPredicate(wd => wd.WishingList.UserId == userId)).Count();
 
                 return totalItemsCount;
             }
@@ -111,7 +113,7 @@ namespace ApplicationLayer.Services
 
             var userId = _userService.GetUserId();
 
-            var userWishList = await _unitOfWork.WishLists.GetUserWishingList(userId);
+            var userWishList = await _unitOfWork.WishLists.GetByPredicate(wl => wl.UserId == userId, "WishingListDetails");
 
             if (userWishList is not null)
             {
@@ -220,11 +222,14 @@ namespace ApplicationLayer.Services
 
         public async Task<bool> HasUserLiked(string userID, int itemID, string itemType)
         {
-            var userWishingList = await _unitOfWork.WishLists.GetUserWishingList(userID);
+            if (userID is null)
+                return false;
+
+            var userWishingList = await _unitOfWork.WishLists.GetByPredicate(wl => wl.UserId == userID);
 
             if (userWishingList is not null)
             {
-                var userWishingListDetails = await _unitOfWork.WishLists.GetUserWishingListDetails(userWishingList.Id, itemID, itemType);
+                var userWishingListDetails = await _unitOfWork.WishListDetails.GetByPredicate(wd => wd.WishingListId == userWishingList.Id && wd.ItemId == itemID && wd.ItemType == itemType);
 
                 return userWishingListDetails is not null ? true : false;
             }
@@ -233,10 +238,11 @@ namespace ApplicationLayer.Services
             {
                 UserId = userID
             };
-            await _unitOfWork.WishLists.Add(userWishList);
-            await _unitOfWork.Commit();
 
-            return false;
+            var addedWishList = await _unitOfWork.WishLists.Add(userWishList);
+            var result = await _unitOfWork.Commit();
+
+            return addedWishList is not null && result > 0 ? false : throw new InvalidOperationException("Failed to add wish list.");
         }
     }
 }

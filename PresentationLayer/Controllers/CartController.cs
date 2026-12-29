@@ -1,8 +1,7 @@
-﻿using ApplicationLayer.Helpers;
-using ApplicationLayer.Interfaces.ServicesInterfaces;
+﻿using ApplicationLayer.Interfaces.ServicesInterfaces;
+using DomainLayer.Models.Cart_Orders;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Souq.Models.Cart_Orders;
 using X.PagedList.Extensions;
 
 namespace PresentationLayer.Controllers

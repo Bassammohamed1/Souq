@@ -27,6 +27,7 @@ namespace PresentationLayer.ViewModels
         public IEnumerable<WashingMachineViewModel>? RelatedWashingMachines { get; set; }
         public IEnumerable<WashingMachineViewModel>? SimilarPriceWashingMachines { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

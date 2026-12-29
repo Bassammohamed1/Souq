@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.AirConditioners.GetById(id);
         }
 
-        public IEnumerable<AirConditioner> GetAirConditioners(int pageNumber, int pageSize)
+        public async Task<IEnumerable<AirConditioner>> GetAirConditioners(int pageNumber, int pageSize)
         {
-            return _unitOfWork.AirConditioners.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.AirConditioners.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(AirConditioner airConditioner)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await airConditioner.clientFile.CopyToAsync(stream);
             airConditioner.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.AirConditioners.Add(airConditioner);
+            var addedAirConditioner = await _unitOfWork.AirConditioners.Add(airConditioner);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedAirConditioner is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await airConditioner.clientFile.CopyToAsync(stream);
             airConditioner.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.AirConditioners.Update(airConditioner);
+            var updatedAirConditioner = _unitOfWork.AirConditioners.Update(airConditioner);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedAirConditioner is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(AirConditioner airConditioner)
         {
-            var result = _unitOfWork.AirConditioners.Delete(airConditioner);
+            var deletedAirConditioner = _unitOfWork.AirConditioners.Delete(airConditioner);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedAirConditioner is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<AirConditionerDTO> GetAirConditionersWithRelatedOnes()
+        public async Task<ItemDTO<AirConditionerDTO>> GetAirConditionersWithRelatedOnes()
         {
-            var airConditionersCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<AirConditioner>();
+            var airConditionersCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<AirConditioner>();
 
             var discountedAirConditioners = (_servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<AirConditioner>(1, 10, "ID", false)).ToList().
                 Select(a => new AirConditionerDTO
@@ -349,7 +349,7 @@ namespace ApplicationLayer.Services
 
             if (airConditioner != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "AirConditioners", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "AirConditioners");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "AirConditioners")).Count();
 
@@ -357,8 +357,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "AirConditioners");
 
-                var similarPriceAirConditioners = (await _unitOfWork.AirConditioners.GetAll())
-                    .Where(a => a.Price == airConditioner.Price || Math.Abs(a.Price - airConditioner.Price) <= 1000)
+                var similarPriceAirConditioners = (await _unitOfWork.AirConditioners.GetAllByPredicate(a => a.Price == airConditioner.Price || Math.Abs(a.Price - airConditioner.Price) <= 1000))
                     .Select(a => new AirConditionerDTO
                     {
                         Id = a.ID,
@@ -379,8 +378,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedAirConditioners = (await _unitOfWork.AirConditioners.GetAll())
-                    .Where(a => a.CategoryId == airConditioner.CategoryId).Take(10)
+                var relatedAirConditioners = (await _unitOfWork.AirConditioners.GetAllByPredicate(1, 10, a => a.CategoryId == airConditioner.CategoryId))
                     .Select(a => new AirConditionerDTO
                     {
                         Id = a.ID,
@@ -401,7 +399,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", airConditioner.Category?.Name, airConditioner.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", airConditioner.Category?.Name, airConditioner.ID);
 
                 var discountValue = string.Empty;
 
@@ -434,7 +432,8 @@ namespace ApplicationLayer.Services
                     CategoryName = airConditioner.Category.Name,
                     RelatedAirConditioners = relatedAirConditioners,
                     SimilarPriceAirConditioners = similarPriceAirConditioners,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -458,7 +457,7 @@ namespace ApplicationLayer.Services
 
             if (AirConditioner != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "AirConditioners", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "AirConditioners");
 
                 if (comments.Any())
                 {

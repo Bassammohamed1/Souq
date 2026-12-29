@@ -2,7 +2,7 @@
 using ApplicationLayer.Interfaces.ServicesInterfaces;
 using DomainLayer.Interfaces;
 using DomainLayer.Models;
-using Souq.Models.Cart_Orders;
+using DomainLayer.Models.Cart_Orders;
 using X.PagedList;
 using X.PagedList.Extensions;
 
@@ -56,9 +56,9 @@ namespace ApplicationLayer.Services
             var userID = _userService.GetUserId();
 
             if (string.IsNullOrEmpty(userID))
-                throw new InvalidOperationException();
+                return -1;
 
-            var userCart = await _unitOfWork.Carts.GetUserShoppingCart(userID);
+            var userCart = await _unitOfWork.ShoppingCarts.GetByPredicate(c => c.UserId == userID, "CartDetails");
 
             if (userCart is not null)
             {
@@ -75,12 +75,10 @@ namespace ApplicationLayer.Services
 
                     item.Amount -= 1;
 
-                    var result = await _unitOfWork.Carts.AddCartDetails(itemCartDetails);
+                    var addedItemCartDetails = await _unitOfWork.CartDetails.Add(itemCartDetails);
 
-                    if (result is null)
+                    if (addedItemCartDetails is null)
                         return -1;
-
-                    await _unitOfWork.Commit();
 
                     if (getItem is not null)
                     {
@@ -95,17 +93,15 @@ namespace ApplicationLayer.Services
 
                         getItem.Amount -= 1;
 
-                        var result2 = await _unitOfWork.Carts.AddCartDetails(getItemCartDetails);
+                        var addedGetItemCartDetails = await _unitOfWork.CartDetails.Add(getItemCartDetails);
 
-                        if (result2 is null)
+                        if (addedGetItemCartDetails is null)
                             return -1;
-
-                        await _unitOfWork.Commit();
                     }
                 }
                 else
                 {
-                    var userCartDetails = await _unitOfWork.Carts.GetUserCartDetails(userCart.Id, itemID, itemType);
+                    var userCartDetails = await _unitOfWork.CartDetails.GetByPredicate(cd => cd.ShoppingCart.Id == userCart.Id && cd.ItemID == itemID && cd.ItemType == itemType);
 
                     if (userCartDetails is not null)
                     {
@@ -128,12 +124,10 @@ namespace ApplicationLayer.Services
 
                     item.Amount -= 1;
 
-                    var result = await _unitOfWork.Carts.AddCartDetails(cartDetails);
+                    var addedCartDetails = await _unitOfWork.CartDetails.Add(cartDetails);
 
-                    if (result is null)
+                    if (addedCartDetails is null)
                         return -1;
-
-                    await _unitOfWork.Commit();
                 }
             }
             else
@@ -143,9 +137,11 @@ namespace ApplicationLayer.Services
                     UserId = userID
                 };
 
-                var result = await _unitOfWork.Carts.Add(userShoppingCart);
+                var addedShoppingCart = await _unitOfWork.ShoppingCarts.Add(userShoppingCart);
 
-                if (result is null)
+                await _unitOfWork.Commit();
+
+                if (addedShoppingCart is null)
                     return -1;
 
                 var cartDetails = new CartDetails()
@@ -159,9 +155,9 @@ namespace ApplicationLayer.Services
 
                 item.Amount -= 1;
 
-                var result2 = await _unitOfWork.Carts.AddCartDetails(cartDetails);
+                var addedCartDetails = await _unitOfWork.CartDetails.Add(cartDetails);
 
-                if (result2 is null)
+                if (addedCartDetails is null)
                     return -1;
 
                 if (getItem is not null)
@@ -177,16 +173,15 @@ namespace ApplicationLayer.Services
 
                     getItem.Amount -= 1;
 
-                    var result3 = await _unitOfWork.Carts.AddCartDetails(getItemCartDetails);
+                    var addedGetItemCartDetails = await _unitOfWork.CartDetails.Add(getItemCartDetails);
 
-                    if (result3 is null)
+                    if (addedGetItemCartDetails is null)
                         return -1;
                 }
-
-                await _unitOfWork.Commit();
             }
+            var result = await _unitOfWork.Commit();
 
-            return await TotalItemsInCart();
+            return result > 0 ? await TotalItemsInCart() : -1;
         }
 
         public async Task<int> Remove(int itemID, string itemType)
@@ -217,20 +212,19 @@ namespace ApplicationLayer.Services
             var userID = _userService.GetUserId();
 
             if (string.IsNullOrEmpty(userID))
-                throw new InvalidOperationException();
+                return -1;
 
-            var userCart = await _unitOfWork.Carts.GetUserShoppingCart(userID);
+            var userCart = await _unitOfWork.ShoppingCarts.GetByPredicate(c => c.UserId == userID, "CartDetails");
 
             if (userCart is not null)
             {
-                var userCartDetails = await _unitOfWork.Carts.GetUserCartDetails(userCart.Id, itemID, itemType);
+                var userCartDetails = await _unitOfWork.CartDetails.GetByPredicate(cd => cd.ShoppingCart.Id == userCart.Id && cd.ItemID == itemID && cd.ItemType == itemType);
 
                 if (userCartDetails.Quantity > 1)
                 {
                     userCartDetails.Quantity -= 1;
-                    item.Amount += 1;
 
-                    await _unitOfWork.Commit();
+                    item.Amount += 1;
                 }
                 else if (userCartDetails.Quantity == 1)
                 {
@@ -240,30 +234,26 @@ namespace ApplicationLayer.Services
                     {
                         getItem = await _servicesInstanceProvider.GetOffersServiceInstance().GetBOGOGetItem(item);
 
-                        var getItemCartDetails = (await _unitOfWork.Carts.GetAllCartDetails())
-                            .FirstOrDefault(cd => cd.ItemID == getItem.ID && cd.Price == 0 && cd.ShoppingCartID == userCart.Id);
+                        var getItemCartDetails = await _unitOfWork.CartDetails.GetByPredicate(cd => cd.ItemID == getItem.ID && cd.Price == 0 && cd.ShoppingCartID == userCart.Id);
 
                         getItem.Amount += 1;
 
-                        var result1 = _unitOfWork.Carts.RemoveCartDetails(getItemCartDetails);
+                        var deletedGetItemCartDetails = _unitOfWork.CartDetails.Delete(getItemCartDetails);
 
-                        if (result1 is null)
+                        if (deletedGetItemCartDetails is null)
                             return -1;
-
-                        await _unitOfWork.Commit();
                     }
 
                     item.Amount += 1;
 
-                    var result2 = _unitOfWork.Carts.RemoveCartDetails(userCartDetails);
+                    var deletedUserCartDetails = _unitOfWork.CartDetails.Delete(userCartDetails);
 
-                    if (result2 is null)
+                    if (deletedUserCartDetails is null)
                         return -1;
-
-                    await _unitOfWork.Commit();
                 }
+                var result = await _unitOfWork.Commit();
 
-                return await TotalItemsInCart();
+                return result > 0 ? await TotalItemsInCart() : -1;
             }
 
             throw new InvalidOperationException();
@@ -273,7 +263,7 @@ namespace ApplicationLayer.Services
         {
             var userID = _userService.GetUserId();
 
-            var userCart = await _unitOfWork.Carts.GetUserShoppingCart(userID);
+            var userCart = await _unitOfWork.ShoppingCarts.GetByPredicate(c => c.UserId == userID, "CartDetails");
 
             if (userCart is not null)
             {
@@ -382,17 +372,11 @@ namespace ApplicationLayer.Services
                 UserId = userID
             };
 
-            await _unitOfWork.Carts.Add(userShoppingCart);
-            await _unitOfWork.Commit();
+            var addedUserShoppingCart = await _unitOfWork.ShoppingCarts.Add(userShoppingCart);
+            var result = await _unitOfWork.Commit();
 
-            return null;
-        }
-
-        public async Task<IPagedList<RepositoryCartDTO>> GetCartItems()
-        {
-            var userCart = await this.GetUserCart();
-
-            return userCart.Carts;
+            return addedUserShoppingCart is null && result > 0 ? null
+                : throw new InvalidOperationException();
         }
 
         public async Task<int> TotalItemsInCart()
@@ -400,13 +384,13 @@ namespace ApplicationLayer.Services
             var userID = _userService.GetUserId();
 
             if (string.IsNullOrEmpty(userID))
-                throw new InvalidOperationException();
+                return 0;
 
-            var userCart = await _unitOfWork.Carts.GetUserShoppingCart(userID);
+            var userCart = await _unitOfWork.ShoppingCarts.GetByPredicate(c => c.UserId == userID, "CartDetails");
 
             if (userCart is not null)
             {
-                var totalCartCount = _unitOfWork.Carts.GetUserCartDetails(userID)
+                var totalCartCount = (await _unitOfWork.CartDetails.GetAllByPredicate(cd => cd.ShoppingCart.UserId == userID))
                     .Sum(cd => cd.Quantity);
 
                 return totalCartCount;
@@ -419,27 +403,34 @@ namespace ApplicationLayer.Services
         {
             var userID = _userService.GetUserId();
 
-            var userCart = await _unitOfWork.Carts.GetUserShoppingCart(userID);
+            if (string.IsNullOrEmpty(userID))
+                return 0;
+
+            var userCart = await _unitOfWork.ShoppingCarts.GetByPredicate(c => c.UserId == userID, "CartDetails");
 
             if (userCart is not null)
             {
-                var userCartDetails = await _unitOfWork.Carts.GetUserCartDetails(userCart.Id, itemID, itemType);
+                var userCartDetails = await _unitOfWork.CartDetails.GetByPredicate(cd => cd.ShoppingCart.Id == userCart.Id && cd.ItemID == itemID && cd.ItemType == itemType);
 
                 return userCartDetails is not null ? userCartDetails.Quantity : 0;
             }
 
-            throw new InvalidOperationException();
+            return 0;
         }
 
         public async Task EmptyCart()
         {
             var userID = _userService.GetUserId();
 
-            var userCart = await _unitOfWork.Carts.GetUserShoppingCart(userID);
+            if (string.IsNullOrEmpty(userID))
+                throw new InvalidOperationException();
+
+            var userCart = await _unitOfWork.ShoppingCarts.GetByPredicate(c => c.UserId == userID, "CartDetails");
 
             if (userCart is not null)
             {
-                _unitOfWork.Carts.RemoveCartDetails(userCart.Id);
+                if (userCart.CartDetails is { Count: > 0 })
+                    _unitOfWork.CartDetails.Delete(userCart.CartDetails);
 
                 return;
             }
@@ -474,15 +465,11 @@ namespace ApplicationLayer.Services
 
                     order.PromoCodeDiscountType = promoCodeOffer.PromoDiscountType;
                     order.PromoCodeDiscountValue = promoCodeOffer.PromoDiscountValue ?? 0;
-
-                    await _unitOfWork.Commit();
                 }
                 else
                 {
                     userOrder.PromoCodeDiscountType = promoCodeOffer.PromoDiscountType;
                     userOrder.PromoCodeDiscountValue = promoCodeOffer.PromoDiscountValue ?? 0;
-
-                    await _unitOfWork.Commit();
                 }
 
                 if (promoCodeOffer.PromoDiscountType == "fixed")
@@ -500,13 +487,10 @@ namespace ApplicationLayer.Services
 
                 var promoMessage = $"Promo code applied: {promoCodeOffer.PromoDiscountValue}{promoSign} discount!";
 
-                return new ApplyPromoCodeResultDTO()
-                {
-                    Success = true,
-                    Cart = userCart,
-                    PromoMessage = promoMessage,
-                    OldPrice = oldPrice
-                };
+                var result = await _unitOfWork.Commit();
+
+                return result > 0 ? new ApplyPromoCodeResultDTO() { Success = true, Cart = userCart, PromoMessage = promoMessage, OldPrice = oldPrice }
+                : new ApplyPromoCodeResultDTO() { Success = false, Error = "An error occurred while saving the process in db." };
             }
             else
             {

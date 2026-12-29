@@ -37,7 +37,7 @@ namespace ApplicationLayer.Services
 
             var appliancesDepartmentName = (await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetDepartment("Appliances")).Name;
 
-            var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers(appliancesDepartmentName, null, null);
+            var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers(appliancesDepartmentName, null, null);
 
             return new IndexDTO()
             {
@@ -184,7 +184,7 @@ namespace ApplicationLayer.Services
             var items = new List<dynamic>();
 
             var airConditioners = (_servicesInstanceProvider.GetItemsServiceInstance().GetItemsFilteredByPrice<AirConditioner>(price1, price2, pageNumber, 3, orderIndex ?? "ID", Des ?? false)).ToList()
-                .Select( a => new AirConditionerDTO
+                .Select(a => new AirConditionerDTO
                 {
                     Id = a.ID,
                     Capacity = a.Capacity,
@@ -201,12 +201,12 @@ namespace ApplicationLayer.Services
                     NewPrice = a.NewPrice ?? 0,
                     Price = a.Price,
                     NoiseLevel = a.NoiseLevel,
-                    isLiked =  _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), a.ID, "AirConditioners").Result,
+                    isLiked = _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), a.ID, "AirConditioners").Result,
                     ControllerName = "AirConditioners"
                 });
 
             var fridges = (_servicesInstanceProvider.GetItemsServiceInstance().GetItemsFilteredByPrice<Fridge>(price1, price2, pageNumber, 3, orderIndex ?? "ID", Des ?? false)).ToList()
-                .Select( f => new FridgeDTO
+                .Select(f => new FridgeDTO
                 {
                     Id = f.ID,
                     Color = f.Color,
@@ -229,7 +229,7 @@ namespace ApplicationLayer.Services
                 });
 
             var cookers = (_servicesInstanceProvider.GetItemsServiceInstance().GetItemsFilteredByPrice<Cooker>(price1, price2, pageNumber, 3, orderIndex ?? "ID", Des ?? false)).ToList()
-                .Select( c => new CookerDTO
+                .Select(c => new CookerDTO
                 {
                     Id = c.ID,
                     Color = c.Color,
@@ -250,12 +250,12 @@ namespace ApplicationLayer.Services
                     Rate = c.Rate,
                     CategoryName = c.Category.Name,
                     NumberOfHeatingElements = c.NumberOfHeatingElements,
-                    isLiked = _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), c.ID, "Cookers").Result  ,
+                    isLiked = _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), c.ID, "Cookers").Result,
                     ControllerName = "Cookers"
                 });
 
             var washingMachines = (_servicesInstanceProvider.GetItemsServiceInstance().GetItemsFilteredByPrice<WashingMachine>(price1, price2, pageNumber, 3, orderIndex ?? "ID", Des ?? false)).ToList()
-                .Select( w => new WashingMachineDTO
+                .Select(w => new WashingMachineDTO
                 {
                     Id = w.ID,
                     Color = w.Color,

@@ -179,8 +179,8 @@
                         </div>
 
                         <div class="rating">
-                            <span>"@Model.Rate?.ToString("F1")"</span>
-                            @foreach (var state in Model.StarStates)
+                            <span>"@item.Rate?.ToString("F1")"</span>
+                            @foreach (var state in item.StarStates)
                             {
                                 if (state == "full")
                                 {
@@ -245,8 +245,8 @@
                         </div>
 
                         <div class="rating">
-                            <span>"@Model.Rate?.ToString("F1")"</span>
-                            @foreach (var state in Model.StarStates)
+                            <span>"@item.Rate?.ToString("F1")"</span>
+                            @foreach (var state in item.StarStates)
                             {
                                 if (state == "full")
                                 {
@@ -340,8 +340,10 @@
                         <p>@comment.Value</p>
                     </div>
                 }
-                <a class="more-reviews" asp-action="AllPhoneComments" asp-route-id="@Model.Id">See more reviews &gt;</a>
-
+                if (Model.CommentsCount > 2)
+                {
+                    <a class="more-reviews" asp-action="AllVideoGameComments" asp-route-id="@Model.Id">See more reviews &gt;</a>
+                }
                 <a class="btn details-button ms-5" asp-controller="UserInteractions" asp-action="Comment" asp-route-itemId="@Model.Id" asp-route-itemType="VideoGames">Write a customer Comment </a>
             }
             else
@@ -389,7 +391,7 @@
         }
     }
 
-    async function addToCart(itemId, itemType,qty) {
+    async function addToCart(itemId, itemType, qty) {
         try {
             var response = await fetch(`/Cart/AddItemToCart?itemId=${itemId}&itemType=${itemType}&qty=${qty}`);
             if (response.status == 200) {
@@ -404,7 +406,7 @@
         }
     }
 
-      async function removeFromCart(itemId, itemType) {
+    async function removeFromCart(itemId, itemType) {
         try {
             var response = await fetch(`/Cart/RemoveItemFromCart?itemId=${itemId}&itemType=${itemType}`);
             if (response.status == 200) {

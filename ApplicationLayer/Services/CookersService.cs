@@ -25,7 +25,7 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.Cookers.GetById(id);
         }
 
-        public IEnumerable<Cooker> GetCookers(int pageNumber, int pageSize)
+        public Task<IEnumerable<Cooker>> GetCookers(int pageNumber, int pageSize)
         {
             return _unitOfWork.Cookers.GetAll(pageNumber, pageSize);
         }
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await cooker.clientFile.CopyToAsync(stream);
             cooker.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.Cookers.Add(cooker);
+            var addedCooker = await _unitOfWork.Cookers.Add(cooker);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedCooker is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await cooker.clientFile.CopyToAsync(stream);
             cooker.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.Cookers.Update(cooker);
+            var updatedCooker = _unitOfWork.Cookers.Update(cooker);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedCooker is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(Cooker cooker)
         {
-            var result = _unitOfWork.Cookers.Delete(cooker);
+            var deletedCooker = _unitOfWork.Cookers.Delete(cooker);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedCooker is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<CookerDTO> GetCookersWithRelatedOnes()
+        public async Task<ItemDTO<CookerDTO>> GetCookersWithRelatedOnes()
         {
-            var cookersCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<Cooker>();
+            var cookersCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<Cooker>();
 
             var discountedCookers = (_servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<Cooker>(1, 10, "ID", false)).ToList().
                 Select(c => new CookerDTO
@@ -381,7 +381,7 @@ namespace ApplicationLayer.Services
 
             if (cooker != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Cookers", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Cookers");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "Cookers")).Count();
 
@@ -389,8 +389,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "Cookers");
 
-                var similarPriceCookers = (await _unitOfWork.Cookers.GetAll())
-                    .Where(c => c.Price == cooker.Price || Math.Abs(c.Price - cooker.Price) <= 1000)
+                var similarPriceCookers = (await _unitOfWork.Cookers.GetAllByPredicate(c => c.Price == cooker.Price || Math.Abs(c.Price - cooker.Price) <= 1000))
                     .Select(c => new CookerDTO
                     {
                         Id = c.ID,
@@ -415,8 +414,8 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedCookers = (await _unitOfWork.Cookers.GetAll())
-                    .Where(c => c.CategoryId == cooker.CategoryId).Take(10)
+                var relatedCookers = (await _unitOfWork.Cookers.GetAllByPredicate(1, 10, c => c.CategoryId == cooker.CategoryId))
+                    .Take(10)
                     .Select(c => new CookerDTO
                     {
                         Id = c.ID,
@@ -441,7 +440,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", cooker.Category?.Name, cooker.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", cooker.Category?.Name, cooker.ID);
 
                 var discountValue = string.Empty;
 
@@ -478,7 +477,8 @@ namespace ApplicationLayer.Services
                     CategoryName = cooker.Category.Name,
                     RelatedCookers = relatedCookers,
                     SimilarPriceCookers = similarPriceCookers,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -502,7 +502,7 @@ namespace ApplicationLayer.Services
 
             if (Cooker != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Cookers", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Cookers");
 
                 if (comments.Any())
                 {

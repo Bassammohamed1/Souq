@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.WashingMachines.GetById(id);
         }
 
-        public IEnumerable<WashingMachine> GetWashingMachines(int pageNumber, int pageSize)
+        public async Task<IEnumerable<WashingMachine>> GetWashingMachines(int pageNumber, int pageSize)
         {
-            return _unitOfWork.WashingMachines.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.WashingMachines.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(WashingMachine washingMachine)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await washingMachine.clientFile.CopyToAsync(stream);
             washingMachine.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.WashingMachines.Add(washingMachine);
+            var addedWashingMachine = await _unitOfWork.WashingMachines.Add(washingMachine);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedWashingMachine is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await washingMachine.clientFile.CopyToAsync(stream);
             washingMachine.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.WashingMachines.Update(washingMachine);
+            var updatededWashingMachine = _unitOfWork.WashingMachines.Update(washingMachine);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatededWashingMachine is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(WashingMachine washingMachine)
         {
-            var result = _unitOfWork.WashingMachines.Delete(washingMachine);
+            var deletedWashingMachine = _unitOfWork.WashingMachines.Delete(washingMachine);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedWashingMachine is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<WashingMachineDTO> GetWashingMachinesWithRelatedOnes()
+        public async Task<ItemDTO<WashingMachineDTO>> GetWashingMachinesWithRelatedOnes()
         {
-            var washingMachinesCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<WashingMachine>();
+            var washingMachinesCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<WashingMachine>();
 
             var discountedWashingMachines = _servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<WashingMachine>(1, 10, "ID", false).ToList().
                 Select(w => new WashingMachineDTO
@@ -341,7 +341,7 @@ namespace ApplicationLayer.Services
 
             if (washingMachine != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "WashingMachines", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "WashingMachines");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "WashingMachines")).Count();
 
@@ -349,8 +349,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "WashingMachines");
 
-                var similarPriceWashingMachines = (await _unitOfWork.WashingMachines.GetAll())
-                    .Where(w => w.Price == washingMachine.Price || Math.Abs(w.Price - washingMachine.Price) <= 1000)
+                var similarPriceWashingMachines = (await _unitOfWork.WashingMachines.GetAllByPredicate(w => w.Price == washingMachine.Price || Math.Abs(w.Price - washingMachine.Price) <= 1000))
                     .Select(w => new WashingMachineDTO
                     {
                         Id = w.ID,
@@ -370,8 +369,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedWashingMachines = (await _unitOfWork.WashingMachines.GetAll())
-                    .Where(w => w.CategoryId == washingMachine.CategoryId).Take(10)
+                var relatedWashingMachines = (await _unitOfWork.WashingMachines.GetAllByPredicate(1, 10, w => w.CategoryId == washingMachine.CategoryId))
                     .Select(w => new WashingMachineDTO
                     {
                         Id = w.ID,
@@ -391,7 +389,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", washingMachine.Category?.Name, washingMachine.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", washingMachine.Category?.Name, washingMachine.ID);
 
                 var discountValue = string.Empty;
 
@@ -423,7 +421,8 @@ namespace ApplicationLayer.Services
                     CategoryName = washingMachine.Category.Name,
                     RelatedWashingMachines = relatedWashingMachines,
                     SimilarPriceWashingMachines = similarPriceWashingMachines,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -447,7 +446,7 @@ namespace ApplicationLayer.Services
 
             if (WashingMachine != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "WashingMachines", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "WashingMachines");
 
                 if (comments.Any())
                 {

@@ -10,3 +10,4 @@ E:\My Projects\Souq\DomainLayer\obj\Debug\net8.0\DomainLayer.dll
 E:\My Projects\Souq\DomainLayer\obj\Debug\net8.0\refint\DomainLayer.dll
 E:\My Projects\Souq\DomainLayer\obj\Debug\net8.0\DomainLayer.pdb
 E:\My Projects\Souq\DomainLayer\obj\Debug\net8.0\ref\DomainLayer.dll
+E:\My Projects\Souq\DomainLayer\obj\Debug\net8.0\DomainLa.5E103439.Up2Date

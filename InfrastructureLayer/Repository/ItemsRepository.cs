@@ -1,8 +1,9 @@
-﻿using DomainLayer.Interfaces;
+using DomainLayer.Interfaces;
 using DomainLayer.Models;
 using InfrastructureLayer.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
+using System.Linq.Expressions;
 
 namespace InfrastructureLayer.Repository
 {
@@ -15,16 +16,35 @@ namespace InfrastructureLayer.Repository
             _context = context;
         }
 
-        public async Task<Item> FindItemByID(int ID)
+        public IQueryable<T> ItemDbSet<T>() where T : class
         {
-            var items = await this.GetAllItems(1, int.MaxValue);
+            IQueryable<T> query = _context.Set<T>().AsQueryable();
 
-            var item = items.FirstOrDefault(i => i.ID == ID);
+            var navCategory = _context.Model
+                .FindEntityType(typeof(T))?
+                .FindNavigation("Category");
 
-            return item;
+            if (navCategory != null)
+            {
+                query = query.AsSplitQuery().Include("Category");
+            }
+
+            return query;
         }
 
-        public async Task<IEnumerable<Item>> GetAllItems(int pageNumber, int pageSize)
+        public INavigation FindNavigation<T>(string key) where T : Item
+        {
+            return _context.Model.FindEntityType(typeof(T))?.FindNavigation(key);
+        }
+
+        public async Task<Item> FindItemByID(int ID)
+        {
+            var items = await this.GetAllItems(1, int.MaxValue, null, null, null);
+
+            return items.FirstOrDefault(i => i.ID == ID);
+        }
+
+        public async Task<IEnumerable<Item>> GetAllItems(int pageNumber, int pageSize, Expression<Func<Item, bool>>? predicate, string? orderKey, bool? des)
         {
             var items = new List<Item>();
 
@@ -73,35 +93,33 @@ namespace InfrastructureLayer.Repository
 
             items.AddRange(videoGames);
 
+            if (predicate is not null)
+                items = items.AsQueryable().Where(predicate).ToList();
+
+            if (orderKey is not null && des is not null)
+                items = des == true
+                    ? items.OrderByDescending(i => i.GetType().GetProperty(orderKey)?.GetValue(i)).ToList()
+                    : items.OrderBy(i => i.GetType().GetProperty(orderKey)?.GetValue(i)).ToList();
+
             return items.Any() ? items.Skip((pageNumber - 1) * pageSize).Take(pageSize) : Enumerable.Empty<Item>();
         }
 
-        public IQueryable<T> GetLatestItemsDesOrder<T>(int pageNumber, int pageSize, string orderKey) where T : Item
+        public IQueryable<T> GetLatestItemsWithOrder<T>(int pageNumber, int pageSize, string orderKey, bool des) where T : Item
         {
             if (!string.IsNullOrEmpty(orderKey))
             {
-                return _context.Set<T>().AsNoTracking().AsSplitQuery()
-                     .OrderByDescending(i => EF.Property<object>(i, "AddedOn"))
-                     .Include("Category")
-                     .OrderByDescending(i => EF.Property<object>(i, orderKey))
-                     .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                return des ? _context.Set<T>().AsNoTracking().AsSplitQuery().OrderByDescending(i => EF.Property<object>(i, "AddedOn"))
+                     .Include("Category").OrderByDescending(i => EF.Property<object>(i, orderKey)).Skip((pageNumber - 1) * pageSize).Take(pageSize)
+                     : _context.Set<T>().AsNoTracking().AsSplitQuery().OrderByDescending(i => EF.Property<object>(i, "AddedOn"))
+                     .Include("Category").OrderBy(i => EF.Property<object>(i, orderKey)).Skip((pageNumber - 1) * pageSize).Take(pageSize);
             }
             else
                 throw new ArgumentException();
         }
 
-        public IQueryable<T> GetLatestItemsAesOrder<T>(int pageNumber, int pageSize, string orderKey) where T : Item
+        public IQueryable<T> FilterItems<T>(IEnumerable<T> items, Expression<Func<T, bool>> predicate) where T : Item
         {
-            if (!string.IsNullOrEmpty(orderKey))
-            {
-                return _context.Set<T>().AsNoTracking().AsSplitQuery()
-                   .OrderByDescending(i => EF.Property<object>(i, "AddedOn"))
-                   .Include("Category")
-                   .OrderBy(i => EF.Property<object>(i, orderKey))
-                   .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-            }
-            else
-                throw new ArgumentException();
+            return items.AsQueryable().AsNoTracking().Where(predicate);
         }
 
         public IEnumerable<Item> SortItems(IEnumerable<Item> items, string key, bool des)
@@ -109,20 +127,31 @@ namespace InfrastructureLayer.Repository
             Func<Item, object> keySelector = i => i.GetType().GetProperty(key)?.GetValue(i, null);
 
             IEnumerable<Item> sortedItems = des
-                ? items.OrderByDescending(keySelector)
-                : items.OrderBy(keySelector);
+                ? items.AsQueryable().AsNoTracking().OrderByDescending(keySelector)
+                : items.AsQueryable().AsNoTracking().OrderBy(keySelector);
 
             return sortedItems;
         }
 
-        public IQueryable<T> ItemDbSet<T>() where T : class
+        public IEnumerable<T> SortItems<T>(IEnumerable<T> items, string key, bool des) where T : Item
         {
-            return _context.Set<T>().AsQueryable();
+            Func<T, object> keySelector = i => i.GetType().GetProperty(key)?.GetValue(i, null);
+
+            IEnumerable<T> sortedItems = des
+                ? items.AsQueryable().AsNoTracking().OrderByDescending(keySelector)
+                : items.AsQueryable().AsNoTracking().OrderBy(keySelector);
+
+            return sortedItems;
         }
 
-        public INavigation FindNavigation<T>(string key) where T : Item
+        public IEnumerable<Item> PaginateItems(IEnumerable<Item> items, int pageNumber, int pageSize)
         {
-            return _context.Model.FindEntityType(typeof(T))?.FindNavigation(key);
+            return items.AsQueryable().AsNoTracking().Skip((pageNumber - 1) * pageSize).Take(pageSize);
+        }
+
+        public IEnumerable<T> PaginateItems<T>(IEnumerable<T> items, int pageNumber, int pageSize) where T : Item
+        {
+            return items.AsQueryable().AsNoTracking().Skip((pageNumber - 1) * pageSize).Take(pageSize);
         }
     }
 }

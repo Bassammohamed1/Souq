@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Souq.Models.Cart_Orders;
+﻿using DomainLayer.Models.Cart_Orders;
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -8,6 +8,7 @@ namespace DomainLayer.Models
 {
     public abstract class Item
     {
+        [Key]
         public int ID { get; set; }
         [Required, MaxLength(250)]
         public string Name { get; set; }

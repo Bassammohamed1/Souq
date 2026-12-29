@@ -29,6 +29,7 @@ namespace PresentationLayer.ViewModels
         public IEnumerable<FridgeViewModel>? RelatedFridges { get; set; }
         public IEnumerable<FridgeViewModel>? SimilarPriceFridges { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

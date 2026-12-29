@@ -1,10 +1,11 @@
-﻿using DomainLayer.Models;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Souq.Models.Cart_Orders
+namespace DomainLayer.Models.Cart_Orders
 {
     public class OrderDetails
     {
+        [Key]
         public int ID { get; set; }
         public int ItemID { get; set; }
         [ForeignKey(nameof(ItemID))]

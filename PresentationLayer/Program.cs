@@ -10,6 +10,7 @@ using InfrastructureLayer.Repository;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
+using PresentationLayer.Errors;
 using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -54,6 +55,8 @@ builder.Services.AddScoped<IWashingMachinesService, WashingMachinesService>();
 builder.Services.AddScoped<IWishingListService, WishingListService>();
 builder.Services.AddScoped<IServicesInstanceProvider, ServicesInstanceProvider>();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 builder.Services.AddSingleton<PaypalClient>();
 
@@ -62,11 +65,11 @@ builder.Services.AddScoped<IEmailSender, EmailService>();
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

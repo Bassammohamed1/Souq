@@ -1,0 +1,97 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "DomainLayer/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.1",
+          "X.PagedList.Mvc.Core": "10.6.0"
+        },
+        "runtime": {
+          "DomainLayer.dll": {}
+        }
+      },
+      "Microsoft.EntityFrameworkCore/11.0.1": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Abstractions": "11.0.1"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.EntityFrameworkCore.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.EntityFrameworkCore.dll"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Abstractions/11.0.1": {
+        "runtime": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.EntityFrameworkCore.Abstractions.dll"
+          }
+        }
+      },
+      "X.PagedList/10.6.0": {
+        "runtime": {
+          "lib/net10.0/X.PagedList.dll": {
+            "assemblyVersion": "10.6.0.0",
+            "fileVersion": "10.6.0.0",
+            "localPath": "X.PagedList.dll"
+          }
+        }
+      },
+      "X.PagedList.Mvc.Core/10.6.0": {
+        "dependencies": {
+          "X.PagedList": "10.6.0"
+        },
+        "runtime": {
+          "lib/net10.0/X.PagedList.Mvc.Core.dll": {
+            "assemblyVersion": "10.6.0.0",
+            "fileVersion": "10.6.0.0",
+            "localPath": "X.PagedList.Mvc.Core.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "DomainLayer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.EntityFrameworkCore/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3FDEdLxNPSaBhGwiguzDcqCfoB6McyT0pvgdM6o3MwcAV37qKG7Gyy9VXL19m99R172AkdZG6Nm5xnO7/9jdeg==",
+      "path": "microsoft.entityframeworkcore/11.0.1",
+      "hashPath": "microsoft.entityframeworkcore.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.Abstractions/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-hSl+sv4V7je8/s58+VWRrvGb2wN0zGiai0RDbJ1D4GD08kozuU84PvoT/brpumUHwY+JkBFC5EceXhFCKaqnqw==",
+      "path": "microsoft.entityframeworkcore.abstractions/11.0.1",
+      "hashPath": "microsoft.entityframeworkcore.abstractions.11.0.1.nupkg.sha512"
+    },
+    "X.PagedList/10.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qmz+RBQA3swsFZbEfO9XJi7bsInH9vu2S5/o/68BzkoxqiusqDfJY0Y0s2SCVfeK+EQW3RaPFenfKvEaQQa62Q==",
+      "path": "x.pagedlist/10.6.0",
+      "hashPath": "x.pagedlist.10.6.0.nupkg.sha512"
+    },
+    "X.PagedList.Mvc.Core/10.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-JMXpLkP1UpKdgFowc7s0o0cBTh0R7bS9gJMWWsnqqz5qXQCBEa8J9+D6b+XWnHq9u8hhxVtQuI20EGwMtypUmw==",
+      "path": "x.pagedlist.mvc.core/10.6.0",
+      "hashPath": "x.pagedlist.mvc.core.10.6.0.nupkg.sha512"
+    }
+  }
+}

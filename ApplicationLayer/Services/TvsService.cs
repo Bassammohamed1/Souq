@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.TVs.GetById(id);
         }
 
-        public IEnumerable<TV> GetTVs(int pageNumber, int pageSize)
+        public async Task<IEnumerable<TV>> GetTVs(int pageNumber, int pageSize)
         {
-            return _unitOfWork.TVs.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.TVs.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(TV tv)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await tv.clientFile.CopyToAsync(stream);
             tv.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.TVs.Add(tv);
+            var addedTV = await _unitOfWork.TVs.Add(tv);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedTV is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await tv.clientFile.CopyToAsync(stream);
             tv.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.TVs.Update(tv);
+            var updatedTV = _unitOfWork.TVs.Update(tv);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedTV is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(TV tv)
         {
-            var result = _unitOfWork.TVs.Delete(tv);
+            var deletedTV = _unitOfWork.TVs.Delete(tv);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedTV is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<TVDTO> GetTVsWithRelatedOnes()
+        public async Task<ItemDTO<TVDTO>> GetTVsWithRelatedOnes()
         {
-            var tvsCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<TV>();
+            var tvsCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<TV>();
 
             var discountedTVs = _servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<TV>(1, 10, "ID", false).ToList().
                 Select(t => new TVDTO
@@ -349,7 +349,7 @@ namespace ApplicationLayer.Services
 
             if (tv != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "TVs", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "TVs");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "TVs")).Count();
 
@@ -357,8 +357,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "TVs");
 
-                var similarPriceTVs = (await _unitOfWork.TVs.GetAll())
-                    .Where(t => t.Price == tv.Price || Math.Abs(t.Price - tv.Price) <= 1000)
+                var similarPriceTVs = (await _unitOfWork.TVs.GetAllByPredicate(t => t.Price == tv.Price || Math.Abs(t.Price - tv.Price) <= 1000))
                     .Select(t => new TVDTO
                     {
                         Id = t.ID,
@@ -379,8 +378,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedTVs = (await _unitOfWork.TVs.GetAll())
-                    .Where(t => t.CategoryId == tv.CategoryId).Take(10)
+                var relatedTVs = (await _unitOfWork.TVs.GetAllByPredicate(1, 10, t => t.CategoryId == tv.CategoryId))
                     .Select(t => new TVDTO
                     {
                         Id = t.ID,
@@ -401,7 +399,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Electronics", tv.Category?.Name, tv.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Electronics", tv.Category?.Name, tv.ID);
 
                 var discountValue = string.Empty;
 
@@ -434,7 +432,8 @@ namespace ApplicationLayer.Services
                     CategoryName = tv.Category.Name,
                     RelatedTVs = relatedTVs,
                     SimilarPriceTVs = similarPriceTVs,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -458,7 +457,7 @@ namespace ApplicationLayer.Services
 
             if (TV != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "TVs", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "TVs");
 
                 if (comments.Any())
                 {

@@ -35,9 +35,20 @@ namespace PresentationLayer.Controllers
             var departments =await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            var result = await _categories.GetAllCategoriesForIndexPage(page);
+            var result = (await _categories.GetAllCategoriesForIndexPage(page)).ToList();
+            var viewModels = result.Select(category => new CategoryIndexVM
+            {
+                Id = category.Id,
+                Image = category.Image,
+                Name = category.Name,
+                Departments = category.Departments,
+                CurrentPage = category.CurrentPage,
+                TotalPages = category.TotalPages
+            }).ToList();
+            var currentPage = result.FirstOrDefault()?.CurrentPage ?? page ?? 1;
+            var totalCount = result.FirstOrDefault()?.TotalPages ?? 0;
 
-            var pagedData = new StaticPagedList<CategoryIndexVM>((IEnumerable<CategoryIndexVM>)result, result.First().CurrentPage, 10, result.First().TotalPages);
+            var pagedData = new StaticPagedList<CategoryIndexVM>(viewModels, currentPage, 10, totalCount);
 
             return View(pagedData);
         }

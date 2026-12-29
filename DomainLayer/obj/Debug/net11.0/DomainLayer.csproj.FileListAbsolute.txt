@@ -1,0 +1,13 @@
+E:\My Projects\Souq\DomainLayer\bin\Debug\net11.0\DomainLayer.deps.json
+E:\My Projects\Souq\DomainLayer\bin\Debug\net11.0\DomainLayer.dll
+E:\My Projects\Souq\DomainLayer\bin\Debug\net11.0\DomainLayer.pdb
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.csproj.AssemblyReference.cache
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.GeneratedMSBuildEditorConfig.editorconfig
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.AssemblyInfoInputs.cache
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.AssemblyInfo.cs
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.csproj.CoreCompileInputs.cache
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.dll
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\refint\DomainLayer.dll
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLayer.pdb
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\ref\DomainLayer.dll
+E:\My Projects\Souq\DomainLayer\obj\Debug\net11.0\DomainLa.5E103439.Up2Date

@@ -21,12 +21,12 @@ namespace ApplicationLayer.Services
 
         public async Task<Department> GetDepartment(string name)
         {
-            return await _unitOfWork.Departments.GetByName(name);
+            return await _unitOfWork.Departments.GetByPredicate(d => d.Name == name);
         }
 
         public async Task<IEnumerable<Department>> GetDepartments()
         {
-            return  await _unitOfWork.Departments.GetAll();
+            return await _unitOfWork.Departments.GetAll();
         }
 
         public async Task<IEnumerable<Category>> GetAllDepartmentsCategories(IEnumerable<Department> departments)
@@ -35,11 +35,10 @@ namespace ApplicationLayer.Services
 
             foreach (var department in departments)
             {
-                var categoriesID = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(department.ID)
+                var categoriesID = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == department.ID))
                     .Select(cd => cd.CategoryId);
 
-                var categories = (await _unitOfWork.Categories.GetAll())
-                    .Where(c => categoriesID.Contains(c.ID));
+                var categories = await _unitOfWork.Categories.GetAllByPredicate(c => categoriesID.Contains(c.ID));
 
                 allCategories.AddRange(categories);
             }
@@ -56,60 +55,60 @@ namespace ApplicationLayer.Services
             switch (department.Name)
             {
                 case "Appliances":
-                    var appliancesCategoriesID = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(department.ID)
+                    var appliancesCategoriesID = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == department.ID))
                         .Select(cd => cd.CategoryId);
 
-                    var airConditioners = _unitOfWork.AirConditioners.GetAllByCategoryIDs(appliancesCategoriesID);
+                    var airConditioners = await _unitOfWork.AirConditioners.GetAllByPredicate(x => appliancesCategoriesID.Contains(x.ID));
 
                     items.AddRange(airConditioners);
 
-                    var cookers = _unitOfWork.Cookers.GetAllByCategoryIDs(appliancesCategoriesID);
+                    var cookers = await _unitOfWork.Cookers.GetAllByPredicate(x => appliancesCategoriesID.Contains(x.ID));
 
                     items.AddRange(cookers);
 
-                    var fridges = _unitOfWork.Fridges.GetAllByCategoryIDs(appliancesCategoriesID);
+                    var fridges = await _unitOfWork.Fridges.GetAllByPredicate(x => appliancesCategoriesID.Contains(x.ID));
 
                     items.AddRange(fridges);
 
-                    var washingMachines = _unitOfWork.WashingMachines.GetAllByCategoryIDs(appliancesCategoriesID);
+                    var washingMachines = await _unitOfWork.WashingMachines.GetAllByPredicate(x => appliancesCategoriesID.Contains(x.ID));
 
                     items.AddRange(washingMachines);
 
                     break;
 
                 case "Electronics":
-                    var electronicsCategoriesID = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(department.ID)
+                    var electronicsCategoriesID = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == department.ID))
                         .Select(cd => cd.CategoryId);
 
-                    var laptops = _unitOfWork.Laptops.GetAllByCategoryIDs(electronicsCategoriesID);
+                    var laptops = await _unitOfWork.Laptops.GetAllByPredicate(x => electronicsCategoriesID.Contains(x.ID));
 
                     items.AddRange(laptops);
 
-                    var tvs = _unitOfWork.TVs.GetAllByCategoryIDs(electronicsCategoriesID);
+                    var tvs = await _unitOfWork.TVs.GetAllByPredicate(x => electronicsCategoriesID.Contains(x.ID));
 
                     items.AddRange(tvs);
 
-                    var headphones = _unitOfWork.HeadPhones.GetAllByCategoryIDs(electronicsCategoriesID);
+                    var headphones = await _unitOfWork.HeadPhones.GetAllByPredicate(x => electronicsCategoriesID.Contains(x.ID));
 
                     items.AddRange(headphones);
 
                     break;
 
                 case "Mobile Phones":
-                    var mobilePhonesCategoriesID = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(department.ID)
+                    var mobilePhonesCategoriesID = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == department.ID))
                         .Select(cd => cd.CategoryId);
 
-                    var mobilePhones = _unitOfWork.MobilePhones.GetAllByCategoryIDs(mobilePhonesCategoriesID);
+                    var mobilePhones = await _unitOfWork.MobilePhones.GetAllByPredicate(x => mobilePhonesCategoriesID.Contains(x.ID));
 
                     items.AddRange(mobilePhones);
 
                     break;
 
                 case "Video Games":
-                    var videoGamesCategoriesID = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(department.ID)
+                    var videoGamesCategoriesID = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == department.ID))
                         .Select(cd => cd.CategoryId);
 
-                    var videoGames = _unitOfWork.VideoGames.GetAllByCategoryIDs(videoGamesCategoriesID);
+                    var videoGames = await _unitOfWork.VideoGames.GetAllByPredicate(x => videoGamesCategoriesID.Contains(x.ID));
                     items.AddRange(videoGames);
 
                     break;
@@ -123,31 +122,31 @@ namespace ApplicationLayer.Services
 
         public async Task<Result> Add(Department department)
         {
-            var result = await _unitOfWork.Departments.Add(department);
+            var addedDepartment = await _unitOfWork.Departments.Add(department);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true } :
+            return addedDepartment is not null && result > 0 ? new Result() { Success = true } :
                 new Result() { Success = false, Error = "An error occured while adding." };
         }
 
         public async Task<Result> Update(Department department)
         {
-            var result = _unitOfWork.Departments.Update(department);
+            var updatedDepartment = _unitOfWork.Departments.Update(department);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true } :
+            return updatedDepartment is not null && result > 0 ? new Result() { Success = true } :
                new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(Department department)
         {
-            var result = _unitOfWork.Departments.Delete(department);
+            var deletedDepartment = _unitOfWork.Departments.Delete(department);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true } :
+            return deletedDepartment is not null && result > 0 ? new Result() { Success = true } :
                new Result() { Success = false, Error = "An error occured while deleting." };
         }
     }

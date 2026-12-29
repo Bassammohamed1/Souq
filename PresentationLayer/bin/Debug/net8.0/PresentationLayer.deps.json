@@ -28,7 +28,8 @@
         "runtime": {
           "lib/net6.0/Azure.Core.dll": {
             "assemblyVersion": "1.38.0.0",
-            "fileVersion": "1.3800.24.12602"
+            "fileVersion": "1.3800.24.12602",
+            "localPath": "Azure.Core.dll"
           }
         }
       },
@@ -42,7 +43,8 @@
         "runtime": {
           "lib/netstandard2.0/Azure.Identity.dll": {
             "assemblyVersion": "1.11.4.0",
-            "fileVersion": "1.1100.424.31005"
+            "fileVersion": "1.1100.424.31005",
+            "localPath": "Azure.Identity.dll"
           }
         }
       },
@@ -102,7 +104,8 @@
         "runtime": {
           "lib/net6.0/Humanizer.dll": {
             "assemblyVersion": "2.14.0.0",
-            "fileVersion": "2.14.1.48190"
+            "fileVersion": "2.14.1.48190",
+            "localPath": "Humanizer.dll"
           }
         }
       },
@@ -112,7 +115,8 @@
         },
         "resources": {
           "lib/net6.0/af/Humanizer.resources.dll": {
-            "locale": "af"
+            "locale": "af",
+            "localPath": "af/Humanizer.resources.dll"
           }
         }
       },
@@ -122,7 +126,8 @@
         },
         "resources": {
           "lib/net6.0/ar/Humanizer.resources.dll": {
-            "locale": "ar"
+            "locale": "ar",
+            "localPath": "ar/Humanizer.resources.dll"
           }
         }
       },
@@ -132,7 +137,8 @@
         },
         "resources": {
           "lib/net6.0/az/Humanizer.resources.dll": {
-            "locale": "az"
+            "locale": "az",
+            "localPath": "az/Humanizer.resources.dll"
           }
         }
       },
@@ -142,7 +148,8 @@
         },
         "resources": {
           "lib/net6.0/bg/Humanizer.resources.dll": {
-            "locale": "bg"
+            "locale": "bg",
+            "localPath": "bg/Humanizer.resources.dll"
           }
         }
       },
@@ -152,7 +159,8 @@
         },
         "resources": {
           "lib/net6.0/bn-BD/Humanizer.resources.dll": {
-            "locale": "bn-BD"
+            "locale": "bn-BD",
+            "localPath": "bn-BD/Humanizer.resources.dll"
           }
         }
       },
@@ -162,7 +170,8 @@
         },
         "resources": {
           "lib/net6.0/cs/Humanizer.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Humanizer.resources.dll"
           }
         }
       },
@@ -172,7 +181,8 @@
         },
         "resources": {
           "lib/net6.0/da/Humanizer.resources.dll": {
-            "locale": "da"
+            "locale": "da",
+            "localPath": "da/Humanizer.resources.dll"
           }
         }
       },
@@ -182,7 +192,8 @@
         },
         "resources": {
           "lib/net6.0/de/Humanizer.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Humanizer.resources.dll"
           }
         }
       },
@@ -192,7 +203,8 @@
         },
         "resources": {
           "lib/net6.0/el/Humanizer.resources.dll": {
-            "locale": "el"
+            "locale": "el",
+            "localPath": "el/Humanizer.resources.dll"
           }
         }
       },
@@ -202,7 +214,8 @@
         },
         "resources": {
           "lib/net6.0/es/Humanizer.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Humanizer.resources.dll"
           }
         }
       },
@@ -212,7 +225,8 @@
         },
         "resources": {
           "lib/net6.0/fa/Humanizer.resources.dll": {
-            "locale": "fa"
+            "locale": "fa",
+            "localPath": "fa/Humanizer.resources.dll"
           }
         }
       },
@@ -222,7 +236,8 @@
         },
         "resources": {
           "lib/net6.0/fi-FI/Humanizer.resources.dll": {
-            "locale": "fi-FI"
+            "locale": "fi-FI",
+            "localPath": "fi-FI/Humanizer.resources.dll"
           }
         }
       },
@@ -232,7 +247,8 @@
         },
         "resources": {
           "lib/net6.0/fr/Humanizer.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Humanizer.resources.dll"
           }
         }
       },
@@ -242,7 +258,8 @@
         },
         "resources": {
           "lib/net6.0/fr-BE/Humanizer.resources.dll": {
-            "locale": "fr-BE"
+            "locale": "fr-BE",
+            "localPath": "fr-BE/Humanizer.resources.dll"
           }
         }
       },
@@ -252,7 +269,8 @@
         },
         "resources": {
           "lib/net6.0/he/Humanizer.resources.dll": {
-            "locale": "he"
+            "locale": "he",
+            "localPath": "he/Humanizer.resources.dll"
           }
         }
       },
@@ -262,7 +280,8 @@
         },
         "resources": {
           "lib/net6.0/hr/Humanizer.resources.dll": {
-            "locale": "hr"
+            "locale": "hr",
+            "localPath": "hr/Humanizer.resources.dll"
           }
         }
       },
@@ -272,7 +291,8 @@
         },
         "resources": {
           "lib/net6.0/hu/Humanizer.resources.dll": {
-            "locale": "hu"
+            "locale": "hu",
+            "localPath": "hu/Humanizer.resources.dll"
           }
         }
       },
@@ -282,7 +302,8 @@
         },
         "resources": {
           "lib/net6.0/hy/Humanizer.resources.dll": {
-            "locale": "hy"
+            "locale": "hy",
+            "localPath": "hy/Humanizer.resources.dll"
           }
         }
       },
@@ -292,7 +313,8 @@
         },
         "resources": {
           "lib/net6.0/id/Humanizer.resources.dll": {
-            "locale": "id"
+            "locale": "id",
+            "localPath": "id/Humanizer.resources.dll"
           }
         }
       },
@@ -302,7 +324,8 @@
         },
         "resources": {
           "lib/net6.0/is/Humanizer.resources.dll": {
-            "locale": "is"
+            "locale": "is",
+            "localPath": "is/Humanizer.resources.dll"
           }
         }
       },
@@ -312,7 +335,8 @@
         },
         "resources": {
           "lib/net6.0/it/Humanizer.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Humanizer.resources.dll"
           }
         }
       },
@@ -322,7 +346,8 @@
         },
         "resources": {
           "lib/net6.0/ja/Humanizer.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Humanizer.resources.dll"
           }
         }
       },
@@ -332,7 +357,8 @@
         },
         "resources": {
           "lib/netstandard2.0/ko-KR/Humanizer.resources.dll": {
-            "locale": "ko-KR"
+            "locale": "ko-KR",
+            "localPath": "ko-KR/Humanizer.resources.dll"
           }
         }
       },
@@ -342,7 +368,8 @@
         },
         "resources": {
           "lib/net6.0/ku/Humanizer.resources.dll": {
-            "locale": "ku"
+            "locale": "ku",
+            "localPath": "ku/Humanizer.resources.dll"
           }
         }
       },
@@ -352,7 +379,8 @@
         },
         "resources": {
           "lib/net6.0/lv/Humanizer.resources.dll": {
-            "locale": "lv"
+            "locale": "lv",
+            "localPath": "lv/Humanizer.resources.dll"
           }
         }
       },
@@ -362,7 +390,8 @@
         },
         "resources": {
           "lib/netstandard2.0/ms-MY/Humanizer.resources.dll": {
-            "locale": "ms-MY"
+            "locale": "ms-MY",
+            "localPath": "ms-MY/Humanizer.resources.dll"
           }
         }
       },
@@ -372,7 +401,8 @@
         },
         "resources": {
           "lib/netstandard2.0/mt/Humanizer.resources.dll": {
-            "locale": "mt"
+            "locale": "mt",
+            "localPath": "mt/Humanizer.resources.dll"
           }
         }
       },
@@ -382,7 +412,8 @@
         },
         "resources": {
           "lib/net6.0/nb/Humanizer.resources.dll": {
-            "locale": "nb"
+            "locale": "nb",
+            "localPath": "nb/Humanizer.resources.dll"
           }
         }
       },
@@ -392,7 +423,8 @@
         },
         "resources": {
           "lib/net6.0/nb-NO/Humanizer.resources.dll": {
-            "locale": "nb-NO"
+            "locale": "nb-NO",
+            "localPath": "nb-NO/Humanizer.resources.dll"
           }
         }
       },
@@ -402,7 +434,8 @@
         },
         "resources": {
           "lib/net6.0/nl/Humanizer.resources.dll": {
-            "locale": "nl"
+            "locale": "nl",
+            "localPath": "nl/Humanizer.resources.dll"
           }
         }
       },
@@ -412,7 +445,8 @@
         },
         "resources": {
           "lib/net6.0/pl/Humanizer.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Humanizer.resources.dll"
           }
         }
       },
@@ -422,7 +456,8 @@
         },
         "resources": {
           "lib/net6.0/pt/Humanizer.resources.dll": {
-            "locale": "pt"
+            "locale": "pt",
+            "localPath": "pt/Humanizer.resources.dll"
           }
         }
       },
@@ -432,7 +467,8 @@
         },
         "resources": {
           "lib/net6.0/ro/Humanizer.resources.dll": {
-            "locale": "ro"
+            "locale": "ro",
+            "localPath": "ro/Humanizer.resources.dll"
           }
         }
       },
@@ -442,7 +478,8 @@
         },
         "resources": {
           "lib/net6.0/ru/Humanizer.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Humanizer.resources.dll"
           }
         }
       },
@@ -452,7 +489,8 @@
         },
         "resources": {
           "lib/net6.0/sk/Humanizer.resources.dll": {
-            "locale": "sk"
+            "locale": "sk",
+            "localPath": "sk/Humanizer.resources.dll"
           }
         }
       },
@@ -462,7 +500,8 @@
         },
         "resources": {
           "lib/net6.0/sl/Humanizer.resources.dll": {
-            "locale": "sl"
+            "locale": "sl",
+            "localPath": "sl/Humanizer.resources.dll"
           }
         }
       },
@@ -472,7 +511,8 @@
         },
         "resources": {
           "lib/net6.0/sr/Humanizer.resources.dll": {
-            "locale": "sr"
+            "locale": "sr",
+            "localPath": "sr/Humanizer.resources.dll"
           }
         }
       },
@@ -482,7 +522,8 @@
         },
         "resources": {
           "lib/net6.0/sr-Latn/Humanizer.resources.dll": {
-            "locale": "sr-Latn"
+            "locale": "sr-Latn",
+            "localPath": "sr-Latn/Humanizer.resources.dll"
           }
         }
       },
@@ -492,7 +533,8 @@
         },
         "resources": {
           "lib/net6.0/sv/Humanizer.resources.dll": {
-            "locale": "sv"
+            "locale": "sv",
+            "localPath": "sv/Humanizer.resources.dll"
           }
         }
       },
@@ -502,7 +544,8 @@
         },
         "resources": {
           "lib/netstandard2.0/th-TH/Humanizer.resources.dll": {
-            "locale": "th-TH"
+            "locale": "th-TH",
+            "localPath": "th-TH/Humanizer.resources.dll"
           }
         }
       },
@@ -512,7 +555,8 @@
         },
         "resources": {
           "lib/net6.0/tr/Humanizer.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Humanizer.resources.dll"
           }
         }
       },
@@ -522,7 +566,8 @@
         },
         "resources": {
           "lib/net6.0/uk/Humanizer.resources.dll": {
-            "locale": "uk"
+            "locale": "uk",
+            "localPath": "uk/Humanizer.resources.dll"
           }
         }
       },
@@ -532,7 +577,8 @@
         },
         "resources": {
           "lib/net6.0/uz-Cyrl-UZ/Humanizer.resources.dll": {
-            "locale": "uz-Cyrl-UZ"
+            "locale": "uz-Cyrl-UZ",
+            "localPath": "uz-Cyrl-UZ/Humanizer.resources.dll"
           }
         }
       },
@@ -542,7 +588,8 @@
         },
         "resources": {
           "lib/net6.0/uz-Latn-UZ/Humanizer.resources.dll": {
-            "locale": "uz-Latn-UZ"
+            "locale": "uz-Latn-UZ",
+            "localPath": "uz-Latn-UZ/Humanizer.resources.dll"
           }
         }
       },
@@ -552,7 +599,8 @@
         },
         "resources": {
           "lib/net6.0/vi/Humanizer.resources.dll": {
-            "locale": "vi"
+            "locale": "vi",
+            "localPath": "vi/Humanizer.resources.dll"
           }
         }
       },
@@ -562,7 +610,8 @@
         },
         "resources": {
           "lib/net6.0/zh-CN/Humanizer.resources.dll": {
-            "locale": "zh-CN"
+            "locale": "zh-CN",
+            "localPath": "zh-CN/Humanizer.resources.dll"
           }
         }
       },
@@ -572,7 +621,8 @@
         },
         "resources": {
           "lib/net6.0/zh-Hans/Humanizer.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Humanizer.resources.dll"
           }
         }
       },
@@ -582,7 +632,8 @@
         },
         "resources": {
           "lib/net6.0/zh-Hant/Humanizer.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Humanizer.resources.dll"
           }
         }
       },
@@ -595,7 +646,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Authorization.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Authorization.dll"
           }
         }
       },
@@ -606,7 +658,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Components.dll"
           }
         }
       },
@@ -617,7 +670,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.Forms.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Components.Forms.dll"
           }
         }
       },
@@ -628,7 +682,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.QuickGrid.dll": {
             "assemblyVersion": "8.0.11.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Components.QuickGrid.dll"
           }
         }
       },
@@ -640,7 +695,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter.dll": {
             "assemblyVersion": "8.0.11.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter.dll"
           }
         }
       },
@@ -654,7 +710,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Components.Web.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Components.Web.dll"
           }
         }
       },
@@ -662,7 +719,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Cryptography.Internal.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1224.60312"
+            "fileVersion": "8.0.1224.60312",
+            "localPath": "Microsoft.AspNetCore.Cryptography.Internal.dll"
           }
         }
       },
@@ -673,7 +731,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1224.60312"
+            "fileVersion": "8.0.1224.60312",
+            "localPath": "Microsoft.AspNetCore.Cryptography.KeyDerivation.dll"
           }
         }
       },
@@ -684,7 +743,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.dll": {
             "assemblyVersion": "8.0.11.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.dll"
           }
         }
       },
@@ -696,7 +756,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": {
             "assemblyVersion": "8.0.12.0",
-            "fileVersion": "8.0.1224.60312"
+            "fileVersion": "8.0.1224.60312",
+            "localPath": "Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll"
           }
         }
       },
@@ -708,7 +769,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Identity.UI.dll": {
             "assemblyVersion": "8.0.11.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Identity.UI.dll"
           }
         }
       },
@@ -716,7 +778,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Metadata.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.AspNetCore.Metadata.dll"
           }
         }
       },
@@ -724,7 +787,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.AspNetCore.Razor.Language.dll": {
             "assemblyVersion": "6.0.24.0",
-            "fileVersion": "6.0.2423.51812"
+            "fileVersion": "6.0.2423.51812",
+            "localPath": "Microsoft.AspNetCore.Razor.Language.dll"
           }
         }
       },
@@ -732,7 +796,8 @@
         "runtime": {
           "lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "Microsoft.Bcl.AsyncInterfaces.dll"
           }
         }
       },
@@ -746,7 +811,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Build.dll": {
             "assemblyVersion": "15.1.0.0",
-            "fileVersion": "17.8.3.51904"
+            "fileVersion": "17.8.3.51904",
+            "localPath": "Microsoft.Build.dll"
           }
         }
       },
@@ -754,7 +820,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Build.Framework.dll": {
             "assemblyVersion": "15.1.0.0",
-            "fileVersion": "17.8.3.51904"
+            "fileVersion": "17.8.3.51904",
+            "localPath": "Microsoft.Build.Framework.dll"
           }
         }
       },
@@ -762,7 +829,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.CodeAnalysis.AnalyzerUtilities.dll": {
             "assemblyVersion": "3.3.2.30504",
-            "fileVersion": "3.3.2.30504"
+            "fileVersion": "3.3.2.30504",
+            "localPath": "Microsoft.CodeAnalysis.AnalyzerUtilities.dll"
           }
         }
       },
@@ -770,48 +838,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.resources.dll"
           }
         }
       },
@@ -822,48 +904,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.CSharp.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.CSharp.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll"
           }
         }
       },
@@ -879,48 +975,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.CSharp.Features.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.CSharp.Features.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.Features.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.CSharp.Features.resources.dll"
           }
         }
       },
@@ -934,48 +1044,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.CSharp.Workspaces.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll"
           }
         }
       },
@@ -986,7 +1110,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.CodeAnalysis.Elfie.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.16"
+            "fileVersion": "1.0.0.16",
+            "localPath": "Microsoft.CodeAnalysis.Elfie.dll"
           }
         }
       },
@@ -1002,48 +1127,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.Features.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.Features.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.Features.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.Features.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.Features.resources.dll"
           }
         }
       },
@@ -1056,7 +1195,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.CodeAnalysis.Razor.dll": {
             "assemblyVersion": "6.0.24.0",
-            "fileVersion": "6.0.2423.51812"
+            "fileVersion": "6.0.2423.51812",
+            "localPath": "Microsoft.CodeAnalysis.Razor.dll"
           }
         }
       },
@@ -1067,48 +1207,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.Scripting.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.Scripting.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.Scripting.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.Scripting.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.Scripting.resources.dll"
           }
         }
       },
@@ -1122,48 +1276,62 @@
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.Workspaces.dll": {
             "assemblyVersion": "4.8.0.0",
-            "fileVersion": "4.800.23.55801"
+            "fileVersion": "4.800.23.55801",
+            "localPath": "Microsoft.CodeAnalysis.Workspaces.dll"
           }
         },
         "resources": {
           "lib/net7.0/cs/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/de/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/es/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/fr/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/it/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/ja/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/ko/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/pl/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/pt-BR/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/ru/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/tr/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           },
           "lib/net7.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll"
           }
         }
       },
@@ -1181,7 +1349,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.Data.SqlClient.dll": {
             "assemblyVersion": "5.0.0.0",
-            "fileVersion": "5.16.24240.5"
+            "fileVersion": "5.16.24240.5",
+            "localPath": "Microsoft.Data.SqlClient.dll"
           }
         },
         "runtimeTargets": {
@@ -1189,13 +1358,15 @@
             "rid": "unix",
             "assetType": "runtime",
             "assemblyVersion": "5.0.0.0",
-            "fileVersion": "5.16.24240.5"
+            "fileVersion": "5.16.24240.5",
+            "localPath": "runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll"
           },
           "runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll": {
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "5.0.0.0",
-            "fileVersion": "5.16.24240.5"
+            "fileVersion": "5.16.24240.5",
+            "localPath": "runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll"
           }
         }
       },
@@ -1204,22 +1375,26 @@
           "runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-arm",
             "assetType": "native",
-            "fileVersion": "5.1.1.0"
+            "fileVersion": "5.1.1.0",
+            "localPath": "runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll"
           },
           "runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "5.1.1.0"
+            "fileVersion": "5.1.1.0",
+            "localPath": "runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll"
           },
           "runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "5.1.1.0"
+            "fileVersion": "5.1.1.0",
+            "localPath": "runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll"
           },
           "runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "5.1.1.0"
+            "fileVersion": "5.1.1.0",
+            "localPath": "runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll"
           }
         }
       },
@@ -1227,7 +1402,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.DiaSymReader.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.23.22804"
+            "fileVersion": "2.0.23.22804",
+            "localPath": "Microsoft.DiaSymReader.dll"
           }
         }
       },
@@ -1243,7 +1419,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.DotNet.Scaffolding.Shared.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.DotNet.Scaffolding.Shared.dll"
           }
         }
       },
@@ -1256,7 +1433,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.dll": {
             "assemblyVersion": "8.0.12.0",
-            "fileVersion": "8.0.1224.60305"
+            "fileVersion": "8.0.1224.60305",
+            "localPath": "Microsoft.EntityFrameworkCore.dll"
           }
         }
       },
@@ -1264,7 +1442,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
             "assemblyVersion": "8.0.12.0",
-            "fileVersion": "8.0.1224.60305"
+            "fileVersion": "8.0.1224.60305",
+            "localPath": "Microsoft.EntityFrameworkCore.Abstractions.dll"
           }
         }
       },
@@ -1275,7 +1454,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll": {
             "assemblyVersion": "8.0.12.0",
-            "fileVersion": "8.0.1224.60305"
+            "fileVersion": "8.0.1224.60305",
+            "localPath": "Microsoft.EntityFrameworkCore.Relational.dll"
           }
         }
       },
@@ -1287,7 +1467,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {
             "assemblyVersion": "8.0.12.0",
-            "fileVersion": "8.0.1224.60305"
+            "fileVersion": "8.0.1224.60305",
+            "localPath": "Microsoft.EntityFrameworkCore.SqlServer.dll"
           }
         }
       },
@@ -1300,7 +1481,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Caching.Memory.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.Caching.Memory.dll"
           }
         }
       },
@@ -1311,7 +1493,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyInjection.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.DependencyInjection.dll"
           }
         }
       },
@@ -1319,7 +1502,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
           }
         }
       },
@@ -1327,7 +1511,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyModel.dll": {
             "assemblyVersion": "8.0.0.2",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.DependencyModel.dll"
           }
         }
       },
@@ -1335,7 +1520,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.FileProviders.Embedded.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.Extensions.FileProviders.Embedded.dll"
           }
         }
       },
@@ -1348,7 +1534,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Identity.Core.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1224.60312"
+            "fileVersion": "8.0.1224.60312",
+            "localPath": "Microsoft.Extensions.Identity.Core.dll"
           }
         }
       },
@@ -1360,7 +1547,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Identity.Stores.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1224.60312"
+            "fileVersion": "8.0.1224.60312",
+            "localPath": "Microsoft.Extensions.Identity.Stores.dll"
           }
         }
       },
@@ -1373,7 +1561,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Logging.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.Logging.dll"
           }
         }
       },
@@ -1384,7 +1573,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
           }
         }
       },
@@ -1395,7 +1585,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Options.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.224.6711"
+            "fileVersion": "8.0.224.6711",
+            "localPath": "Microsoft.Extensions.Options.dll"
           }
         }
       },
@@ -1406,7 +1597,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.Identity.Client.dll": {
             "assemblyVersion": "4.61.3.0",
-            "fileVersion": "4.61.3.0"
+            "fileVersion": "4.61.3.0",
+            "localPath": "Microsoft.Identity.Client.dll"
           }
         }
       },
@@ -1418,7 +1610,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.Identity.Client.Extensions.Msal.dll": {
             "assemblyVersion": "4.61.3.0",
-            "fileVersion": "4.61.3.0"
+            "fileVersion": "4.61.3.0",
+            "localPath": "Microsoft.Identity.Client.Extensions.Msal.dll"
           }
         }
       },
@@ -1426,7 +1619,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.Abstractions.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "Microsoft.IdentityModel.Abstractions.dll"
           }
         }
       },
@@ -1437,7 +1631,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "Microsoft.IdentityModel.JsonWebTokens.dll"
           }
         }
       },
@@ -1448,7 +1643,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.Logging.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "Microsoft.IdentityModel.Logging.dll"
           }
         }
       },
@@ -1460,7 +1656,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.Protocols.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "Microsoft.IdentityModel.Protocols.dll"
           }
         }
       },
@@ -1472,7 +1669,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
           }
         }
       },
@@ -1483,7 +1681,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.Tokens.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "Microsoft.IdentityModel.Tokens.dll"
           }
         }
       },
@@ -1491,7 +1690,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.JSInterop.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1124.52116"
+            "fileVersion": "8.0.1124.52116",
+            "localPath": "Microsoft.JSInterop.dll"
           }
         }
       },
@@ -1499,7 +1699,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.NET.StringTools.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "17.8.3.51904"
+            "fileVersion": "17.8.3.51904",
+            "localPath": "Microsoft.NET.StringTools.dll"
           }
         }
       },
@@ -1507,7 +1708,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "Microsoft.SqlServer.Server.dll"
           }
         }
       },
@@ -1519,7 +1721,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.Web.CodeGeneration.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.VisualStudio.Web.CodeGeneration.dll"
           }
         }
       },
@@ -1532,7 +1735,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.Web.CodeGeneration.Core.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.VisualStudio.Web.CodeGeneration.Core.dll"
           }
         }
       },
@@ -1544,7 +1748,8 @@
         "runtime": {
           "lib/net8.0/dotnet-aspnet-codegenerator-design.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "dotnet-aspnet-codegenerator-design.dll"
           }
         }
       },
@@ -1556,7 +1761,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll"
           }
         }
       },
@@ -1570,7 +1776,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll"
           }
         }
       },
@@ -1584,7 +1791,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll"
           }
         }
       },
@@ -1596,7 +1804,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll": {
             "assemblyVersion": "8.0.7.0",
-            "fileVersion": "8.0.724.53004"
+            "fileVersion": "8.0.724.53004",
+            "localPath": "Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll"
           }
         }
       },
@@ -1607,7 +1816,8 @@
         "runtime": {
           "lib/netcoreapp3.1/Mono.TextTemplating.dll": {
             "assemblyVersion": "2.3.0.0",
-            "fileVersion": "2.3.1.1"
+            "fileVersion": "2.3.1.1",
+            "localPath": "Mono.TextTemplating.dll"
           }
         }
       },
@@ -1615,7 +1825,8 @@
         "runtime": {
           "lib/net6.0/Newtonsoft.Json.dll": {
             "assemblyVersion": "13.0.0.0",
-            "fileVersion": "13.0.3.27908"
+            "fileVersion": "13.0.3.27908",
+            "localPath": "Newtonsoft.Json.dll"
           }
         }
       },
@@ -1626,7 +1837,8 @@
         "runtime": {
           "lib/netstandard2.0/NuGet.Common.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.Common.dll"
           }
         }
       },
@@ -1638,7 +1850,8 @@
         "runtime": {
           "lib/netstandard2.0/NuGet.Configuration.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.Configuration.dll"
           }
         }
       },
@@ -1651,7 +1864,8 @@
         "runtime": {
           "lib/net5.0/NuGet.DependencyResolver.Core.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.DependencyResolver.Core.dll"
           }
         }
       },
@@ -1659,7 +1873,8 @@
         "runtime": {
           "lib/netstandard2.0/NuGet.Frameworks.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.Frameworks.dll"
           }
         }
       },
@@ -1671,7 +1886,8 @@
         "runtime": {
           "lib/netstandard2.0/NuGet.LibraryModel.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.LibraryModel.dll"
           }
         }
       },
@@ -1684,7 +1900,8 @@
         "runtime": {
           "lib/net5.0/NuGet.Packaging.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.Packaging.dll"
           }
         }
       },
@@ -1695,7 +1912,8 @@
         "runtime": {
           "lib/net5.0/NuGet.ProjectModel.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.ProjectModel.dll"
           }
         }
       },
@@ -1706,7 +1924,8 @@
         "runtime": {
           "lib/net5.0/NuGet.Protocol.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.Protocol.dll"
           }
         }
       },
@@ -1714,7 +1933,8 @@
         "runtime": {
           "lib/netstandard2.0/NuGet.Versioning.dll": {
             "assemblyVersion": "6.11.0.119",
-            "fileVersion": "6.11.0.119"
+            "fileVersion": "6.11.0.119",
+            "localPath": "NuGet.Versioning.dll"
           }
         }
       },
@@ -1726,7 +1946,8 @@
         "runtime": {
           "lib/net8.0/Stripe.net.dll": {
             "assemblyVersion": "48.2.0.0",
-            "fileVersion": "48.2.0.0"
+            "fileVersion": "48.2.0.0",
+            "localPath": "Stripe.net.dll"
           }
         }
       },
@@ -1737,7 +1958,8 @@
         "runtime": {
           "lib/net6.0/System.ClientModel.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.24.5302"
+            "fileVersion": "1.0.24.5302",
+            "localPath": "System.ClientModel.dll"
           }
         }
       },
@@ -1745,7 +1967,8 @@
         "runtime": {
           "lib/netstandard2.0/System.CodeDom.dll": {
             "assemblyVersion": "5.0.0.0",
-            "fileVersion": "5.0.20.51904"
+            "fileVersion": "5.0.20.51904",
+            "localPath": "System.CodeDom.dll"
           }
         }
       },
@@ -1762,7 +1985,8 @@
         "runtime": {
           "lib/net7.0/System.Composition.AttributedModel.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Composition.AttributedModel.dll"
           }
         }
       },
@@ -1773,7 +1997,8 @@
         "runtime": {
           "lib/net7.0/System.Composition.Convention.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Composition.Convention.dll"
           }
         }
       },
@@ -1784,7 +2009,8 @@
         "runtime": {
           "lib/net7.0/System.Composition.Hosting.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Composition.Hosting.dll"
           }
         }
       },
@@ -1792,7 +2018,8 @@
         "runtime": {
           "lib/net7.0/System.Composition.Runtime.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Composition.Runtime.dll"
           }
         }
       },
@@ -1805,7 +2032,8 @@
         "runtime": {
           "lib/net7.0/System.Composition.TypedParts.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Composition.TypedParts.dll"
           }
         }
       },
@@ -1816,7 +2044,8 @@
         "runtime": {
           "lib/net8.0/System.Configuration.ConfigurationManager.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Configuration.ConfigurationManager.dll"
           }
         }
       },
@@ -1828,7 +2057,8 @@
         "runtime": {
           "lib/net6.0/System.IdentityModel.Tokens.Jwt.dll": {
             "assemblyVersion": "6.35.0.0",
-            "fileVersion": "6.35.0.41201"
+            "fileVersion": "6.35.0.41201",
+            "localPath": "System.IdentityModel.Tokens.Jwt.dll"
           }
         }
       },
@@ -1836,7 +2066,8 @@
         "runtime": {
           "lib/netstandard2.0/System.Memory.Data.dll": {
             "assemblyVersion": "1.0.2.0",
-            "fileVersion": "1.0.221.20802"
+            "fileVersion": "1.0.221.20802",
+            "localPath": "System.Memory.Data.dll"
           }
         }
       },
@@ -1844,7 +2075,8 @@
         "runtime": {
           "lib/net7.0/System.Reflection.MetadataLoadContext.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Reflection.MetadataLoadContext.dll"
           }
         }
       },
@@ -1855,7 +2087,8 @@
         "runtime": {
           "lib/net6.0/System.Runtime.Caching.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "6.0.21.52210"
+            "fileVersion": "6.0.21.52210",
+            "localPath": "System.Runtime.Caching.dll"
           }
         },
         "runtimeTargets": {
@@ -1863,7 +2096,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "6.0.21.52210"
+            "fileVersion": "6.0.21.52210",
+            "localPath": "runtimes/win/lib/net6.0/System.Runtime.Caching.dll"
           }
         }
       },
@@ -1871,7 +2105,8 @@
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.ProtectedData.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Security.Cryptography.ProtectedData.dll"
           }
         }
       },
@@ -1879,7 +2114,8 @@
         "runtime": {
           "lib/net8.0/X.PagedList.dll": {
             "assemblyVersion": "10.5.7.0",
-            "fileVersion": "10.5.7.0"
+            "fileVersion": "10.5.7.0",
+            "localPath": "X.PagedList.dll"
           }
         }
       },
@@ -1890,7 +2126,8 @@
         "runtime": {
           "lib/net8.0/X.PagedList.Mvc.Core.dll": {
             "assemblyVersion": "10.5.7.0",
-            "fileVersion": "10.5.7.0"
+            "fileVersion": "10.5.7.0",
+            "localPath": "X.PagedList.Mvc.Core.dll"
           }
         }
       },

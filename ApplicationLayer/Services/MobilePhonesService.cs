@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.MobilePhones.GetById(id);
         }
 
-        public IEnumerable<MobilePhone> GetMobilePhones(int pageNumber, int pageSize)
+        public async Task<IEnumerable<MobilePhone>> GetMobilePhones(int pageNumber, int pageSize)
         {
-            return _unitOfWork.MobilePhones.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.MobilePhones.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(MobilePhone mobilePhone)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await mobilePhone.clientFile.CopyToAsync(stream);
             mobilePhone.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.MobilePhones.Add(mobilePhone);
+            var addedMobilePhone = await _unitOfWork.MobilePhones.Add(mobilePhone);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedMobilePhone is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await mobilePhone.clientFile.CopyToAsync(stream);
             mobilePhone.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.MobilePhones.Update(mobilePhone);
+            var updatedMobilePhone = _unitOfWork.MobilePhones.Update(mobilePhone);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedMobilePhone is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(MobilePhone mobilePhone)
         {
-            var result = _unitOfWork.MobilePhones.Delete(mobilePhone);
+            var deletedMobilePhone = _unitOfWork.MobilePhones.Delete(mobilePhone);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedMobilePhone is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<MobilePhoneDTO> GetMobilePhonesWithRelatedOnes()
+        public async Task<ItemDTO<MobilePhoneDTO>> GetMobilePhonesWithRelatedOnes()
         {
-            var mobilePhonesCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<MobilePhone>();
+            var mobilePhonesCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<MobilePhone>();
 
             var discountedMobilePhones = (_servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<MobilePhone>(1, 10, "ID", false)).ToList().
                 Select(p => new MobilePhoneDTO
@@ -380,7 +380,7 @@ namespace ApplicationLayer.Services
 
             if (mobilePhone != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "MobilePhones", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "MobilePhones");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "MobilePhones")).Count();
 
@@ -388,8 +388,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "MobilePhones");
 
-                var similarPriceMobilePhones = (await _unitOfWork.MobilePhones.GetAll())
-                    .Where(p => p.Price == mobilePhone.Price || Math.Abs(p.Price - mobilePhone.Price) <= 1000)
+                var similarPriceMobilePhones = (await _unitOfWork.MobilePhones.GetAllByPredicate(mp => mp.Price == mobilePhone.Price || Math.Abs(mp.Price - mobilePhone.Price) <= 1000))
                     .Select(p => new MobilePhoneDTO
                     {
                         Id = p.ID,
@@ -409,8 +408,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedMobilePhones = (await _unitOfWork.MobilePhones.GetAll())
-                    .Where(p => p.CategoryId == mobilePhone.CategoryId).Take(10)
+                var relatedMobilePhones = (await _unitOfWork.MobilePhones.GetAllByPredicate(1, 10, p => p.CategoryId == mobilePhone.CategoryId))
                     .Select(p => new MobilePhoneDTO
                     {
                         Id = p.ID,
@@ -430,7 +428,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Mobile Phones", mobilePhone.Category?.Name, mobilePhone.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Mobile Phones", mobilePhone.Category?.Name, mobilePhone.ID);
 
                 var discountValue = string.Empty;
 
@@ -461,7 +459,8 @@ namespace ApplicationLayer.Services
                     CategoryName = mobilePhone.Category.Name,
                     RelatedPhones = relatedMobilePhones,
                     SimilarPricePhones = similarPriceMobilePhones,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -485,7 +484,7 @@ namespace ApplicationLayer.Services
 
             if (MobilePhone != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "MobilePhones", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "MobilePhones");
 
                 if (comments.Any())
                 {
@@ -520,10 +519,8 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var phones = (await _unitOfWork.MobilePhones.GetAll())
-                            .Where(mp => mp.MemoryStorageCapacity >= storage)
-                            .OrderByDescending(m => m.GetType().GetProperty(orderKey)!.GetValue(m))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        var phones = (await _unitOfWork.MobilePhones.GetAllByPredicate(pageNumber, pageSize, mp => mp.MemoryStorageCapacity >= storage))
+                            .OrderByDescending(m => m.GetType().GetProperty(orderKey)!.GetValue(m));
 
                         return phones.Any() ? phones : Enumerable.Empty<MobilePhone>();
                     }
@@ -534,10 +531,8 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var phones = (await _unitOfWork.MobilePhones.GetAll())
-                            .Where(mp => mp.MemoryStorageCapacity == storage)
-                            .OrderByDescending(m => m.GetType().GetProperty(orderKey)!.GetValue(m))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        var phones = (await _unitOfWork.MobilePhones.GetAllByPredicate(pageNumber, pageSize, mp => mp.MemoryStorageCapacity == storage))
+                            .OrderByDescending(m => m.GetType().GetProperty(orderKey)!.GetValue(m));
 
                         return phones.Any() ? phones : Enumerable.Empty<MobilePhone>();
                     }
@@ -551,10 +546,8 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var phones = (await _unitOfWork.MobilePhones.GetAll())
-                            .Where(mp => mp.MemoryStorageCapacity >= storage)
-                            .OrderBy(m => m.GetType().GetProperty(orderKey)!.GetValue(m))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        var phones = (await _unitOfWork.MobilePhones.GetAllByPredicate(pageNumber, pageSize, mp => mp.MemoryStorageCapacity >= storage))
+                            .OrderBy(m => m.GetType().GetProperty(orderKey)!.GetValue(m));
 
                         return phones.Any() ? phones : Enumerable.Empty<MobilePhone>();
                     }
@@ -565,10 +558,8 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var phones = (await _unitOfWork.MobilePhones.GetAll())
-                            .Where(mp => mp.MemoryStorageCapacity == storage)
-                            .OrderBy(m => m.GetType().GetProperty(orderKey)!.GetValue(m))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        var phones = (await _unitOfWork.MobilePhones.GetAllByPredicate(pageNumber, pageSize, mp => mp.MemoryStorageCapacity == storage))
+                            .OrderBy(m => m.GetType().GetProperty(orderKey)!.GetValue(m));
 
                         return phones.Any() ? phones : Enumerable.Empty<MobilePhone>();
                     }

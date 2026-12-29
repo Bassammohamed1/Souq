@@ -126,12 +126,13 @@ namespace ApplicationLayer.Services
                 user.Email = data.Email;
                 user.PhoneNumber = data.PhoneNumber;
 
-                await _unitOfWork.Commit();
+                var result = await _unitOfWork.Commit();
 
-                return new Result() { Success = true };
+                return result > 0 ? new Result() { Success = true } :
+                    new Result() { Success = false, Error = "User didn't updated" };
             }
             else
-                return new Result() { Success = true, Error = "User didn't updated" };
+                return new Result() { Success = false, Error = "User didn't updated" };
         }
 
         public async Task<Result> Delete(AppUser data)

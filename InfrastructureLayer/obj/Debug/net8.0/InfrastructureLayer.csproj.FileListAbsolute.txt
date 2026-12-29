@@ -17,3 +17,4 @@ E:\My Projects\Souq\InfrastructureLayer\obj\Debug\net8.0\refint\InfrastructureLa
 E:\My Projects\Souq\InfrastructureLayer\obj\Debug\net8.0\InfrastructureLayer.pdb
 E:\My Projects\Souq\InfrastructureLayer\obj\Debug\net8.0\InfrastructureLayer.genruntimeconfig.cache
 E:\My Projects\Souq\InfrastructureLayer\obj\Debug\net8.0\ref\InfrastructureLayer.dll
+E:\My Projects\Souq\InfrastructureLayer\bin\Debug\net8.0\InfrastructureLayer.runtimeconfig.dev.json

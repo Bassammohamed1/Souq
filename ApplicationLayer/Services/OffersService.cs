@@ -91,7 +91,7 @@ namespace ApplicationLayer.Services
 
             var categories = await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetAllDepartmentsCategories(departments);
 
-            var items = await _servicesInstanceProvider.GetItemsServiceInstance().GetItems(1, int.MaxValue);
+            var items = await _servicesInstanceProvider.GetItemsServiceInstance().GetItems(1, int.MaxValue, null, null, null);
 
             return new OfferDTO()
             {
@@ -107,7 +107,7 @@ namespace ApplicationLayer.Services
 
             var categories = await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetAllDepartmentsCategories(departments);
 
-            var items = await _servicesInstanceProvider.GetItemsServiceInstance().GetItems(1, int.MaxValue);
+            var items = await _servicesInstanceProvider.GetItemsServiceInstance().GetItems(1, int.MaxValue, null, null, null);
 
             var offer = await _unitOfWork.Offers.GetById(id);
 
@@ -139,7 +139,7 @@ namespace ApplicationLayer.Services
 
                 if (!string.IsNullOrEmpty(data.DepartmentName))
                 {
-                    var department = await _unitOfWork.Departments.GetByName(data.DepartmentName);
+                    var department = await _unitOfWork.Departments.GetByPredicate(d => d.Name == data.DepartmentName);
 
                     var departmentItems = await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetDepartmentItems(department);
 
@@ -148,7 +148,7 @@ namespace ApplicationLayer.Services
 
                 if (!string.IsNullOrEmpty(data.CategoryName))
                 {
-                    var category = await _unitOfWork.Categories.GetByName(data.CategoryName);
+                    var category = await _unitOfWork.Categories.GetByPredicate(c => c.Name == data.CategoryName);
 
                     var brandItems = await _servicesInstanceProvider.GetCategoriesServiceInstance().GetCategoryItems(category);
 
@@ -210,7 +210,7 @@ namespace ApplicationLayer.Services
                 dbImage = stream.ToArray()
             };
 
-            var result = await _unitOfWork.Offers.Add(offer);
+            var addedOffer = await _unitOfWork.Offers.Add(offer);
 
             foreach (var user in _userManager.Users)
             {
@@ -251,9 +251,9 @@ namespace ApplicationLayer.Services
              </div>");
             }
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true } :
+            return addedOffer is not null && result > 0 ? new Result() { Success = true } :
                 new Result() { Success = false, Error = "An error occured while creating offer." };
         }
 
@@ -267,7 +267,7 @@ namespace ApplicationLayer.Services
 
                 if (!string.IsNullOrEmpty(data.DepartmentName))
                 {
-                    var department = await _unitOfWork.Departments.GetByName(data.DepartmentName);
+                    var department = await _unitOfWork.Departments.GetByPredicate(d => d.Name == data.DepartmentName);
 
                     var departmentItems = await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetDepartmentItems(department);
 
@@ -276,7 +276,7 @@ namespace ApplicationLayer.Services
 
                 if (!string.IsNullOrEmpty(data.CategoryName))
                 {
-                    var category = await _unitOfWork.Categories.GetByName(data.CategoryName);
+                    var category = await _unitOfWork.Categories.GetByPredicate(c => c.Name == data.CategoryName);
 
                     var brandItems = await _servicesInstanceProvider.GetCategoriesServiceInstance().GetCategoryItems(category);
 
@@ -336,11 +336,11 @@ namespace ApplicationLayer.Services
                 dbImage = stream.ToArray()
             };
 
-            var result = await _unitOfWork.Offers.Add(offer);
+            var updatedOffer = _unitOfWork.Offers.Update(offer);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true } :
+            return updatedOffer is not null && result > 0 ? new Result() { Success = true } :
                 new Result() { Success = false, Error = "An error occured while updating. offer." };
         }
 
@@ -356,7 +356,7 @@ namespace ApplicationLayer.Services
 
                     if (!string.IsNullOrEmpty(offer.DepartmentName))
                     {
-                        var department = await _unitOfWork.Departments.GetByName(offer.DepartmentName);
+                        var department = await _unitOfWork.Departments.GetByPredicate(d => d.Name == offer.DepartmentName);
 
                         var departmentItems = await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetDepartmentItems(department);
 
@@ -365,7 +365,7 @@ namespace ApplicationLayer.Services
 
                     if (!string.IsNullOrEmpty(offer.CategoryName))
                     {
-                        var category = await _unitOfWork.Categories.GetByName(offer.CategoryName);
+                        var category = await _unitOfWork.Categories.GetByPredicate(c => c.Name == offer.CategoryName);
 
                         var brandItems = await _servicesInstanceProvider.GetCategoriesServiceInstance().GetCategoryItems(category);
 
@@ -396,11 +396,11 @@ namespace ApplicationLayer.Services
                     getItem.IsBOGOGet = false;
                 }
 
-                var result = _unitOfWork.Offers.Delete(offer);
+                var deletedOffer = _unitOfWork.Offers.Delete(offer);
 
-                await _unitOfWork.Commit();
+                var result = await _unitOfWork.Commit();
 
-                return result is not null ? new Result() { Success = true } :
+                return deletedOffer is not null && result > 0 ? new Result() { Success = true } :
                     new Result() { Success = false, Error = "An error occured while deleting. offer." };
             }
 
@@ -413,8 +413,7 @@ namespace ApplicationLayer.Services
 
             if (buyItem.IsBOGOBuy)
             {
-                var BOGOOffer = (await _unitOfWork.Offers.GetAll())
-                    .FirstOrDefault(o => o.OfferType == OfferType.BuyOneGetOne && o.ItemOneID == buyItem.ID);
+                var BOGOOffer = await _unitOfWork.Offers.GetByPredicate(o => o.OfferType == OfferType.BuyOneGetOne && o.ItemOneID == buyItem.ID);
 
                 var getItem = await _servicesInstanceProvider.GetItemsServiceInstance().GetItem(BOGOOffer.ItemTwoID ?? 0);
 
@@ -424,27 +423,27 @@ namespace ApplicationLayer.Services
             return null;
         }
 
-        public IQueryable<Offer> GetOffers(string? department, string? category, int? itemID)
+        public async Task<IQueryable<Offer>> GetOffers(string? department, string? category, int? itemID)
         {
             var offers = new List<Offer>();
 
             if (department is not null)
             {
-                var departmentOffers = _unitOfWork.Offers.GetOffersWithDepartmentName(department);
+                var departmentOffers = await _unitOfWork.Offers.GetAllByPredicate(o => o.DepartmentName == department);
 
                 offers.AddRange(departmentOffers);
             }
 
             if (category is not null)
             {
-                var categoryOffers = _unitOfWork.Offers.GetOffersWithCategoryName(category);
+                var categoryOffers = await _unitOfWork.Offers.GetAllByPredicate(o => o.CategoryName == category);
 
                 offers.AddRange(categoryOffers);
             }
 
             if (itemID is not null)
             {
-                var itemOffers = _unitOfWork.Offers.GetOffersWithItemID(itemID ?? 0);
+                var itemOffers = await _unitOfWork.Offers.GetAllByPredicate(o => o.ItemID == itemID || o.ItemOneID == itemID);
 
                 offers.AddRange(itemOffers);
             }
@@ -454,8 +453,7 @@ namespace ApplicationLayer.Services
 
         public async Task<Offer> IsPromoCodeExist(string promoCode)
         {
-            var promoCodeOffer = (await _unitOfWork.Offers.GetAll())
-                .FirstOrDefault(o => o.OfferType == OfferType.PromoCode && o.PromoCode == promoCode);
+            var promoCodeOffer = await _unitOfWork.Offers.GetByPredicate(o => o.OfferType == OfferType.PromoCode && o.PromoCode == promoCode);
 
             return promoCodeOffer;
         }

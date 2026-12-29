@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.Fridges.GetById(id);
         }
 
-        public IEnumerable<Fridge> GetFridges(int pageNumber, int pageSize)
+        public async Task<IEnumerable<Fridge>> GetFridges(int pageNumber, int pageSize)
         {
-            return _unitOfWork.Fridges.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.Fridges.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(Fridge fridge)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await fridge.clientFile.CopyToAsync(stream);
             fridge.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.Fridges.Add(fridge);
+            var addedFridge = await _unitOfWork.Fridges.Add(fridge);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedFridge is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await fridge.clientFile.CopyToAsync(stream);
             fridge.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.Fridges.Update(fridge);
+            var updatedFridge = _unitOfWork.Fridges.Update(fridge);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedFridge is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(Fridge fridge)
         {
-            var result = _unitOfWork.Fridges.Delete(fridge);
+            var deletedFridge = _unitOfWork.Fridges.Delete(fridge);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedFridge is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<FridgeDTO> GetFridgesWithRelatedOnes()
+        public async Task<ItemDTO<FridgeDTO>> GetFridgesWithRelatedOnes()
         {
-            var fridgesCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<Fridge>();
+            var fridgesCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<Fridge>();
 
             var discountedFridges = _servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<Fridge>(1, 10, "ID", false).ToList().
                 Select(f => new FridgeDTO
@@ -357,7 +357,7 @@ namespace ApplicationLayer.Services
 
             if (fridge != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Fridges", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Fridges");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "Fridges")).Count();
 
@@ -365,9 +365,8 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "Fridges");
 
-                var similarPriceFridges = (await _unitOfWork.Fridges.GetAll())
-                    .Where(f => f.Price == fridge.Price || Math.Abs(f.Price - fridge.Price) <= 1000)
-                    .Select( f => new FridgeDTO
+                var similarPriceFridges = (await _unitOfWork.Fridges.GetAllByPredicate(f => f.Price == fridge.Price || Math.Abs(f.Price - fridge.Price) <= 1000))
+                    .Select(f => new FridgeDTO
                     {
                         Id = f.ID,
                         Name = f.Name,
@@ -383,14 +382,13 @@ namespace ApplicationLayer.Services
                         ItemDimensions = f.ItemDimensions,
                         NumberOfDoors = f.NumberOfDoors,
                         SpecialFeatures = f.SpecialFeatures,
-                        isLiked =  _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), f.ID, "Fridges").Result,
+                        isLiked = _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), f.ID, "Fridges").Result,
                         CategoryName = f.Category.Name,
                         RateCount = rateCount
                     });
 
-                var relatedFridges = (await _unitOfWork.Fridges.GetAll())
-                    .Where(f => f.CategoryId == fridge.CategoryId).Take(10)
-                    .Select( f => new FridgeDTO
+                var relatedFridges = (await _unitOfWork.Fridges.GetAllByPredicate(1, 10, f => f.CategoryId == fridge.CategoryId))
+                    .Select(f => new FridgeDTO
                     {
                         Id = f.ID,
                         Name = f.Name,
@@ -406,12 +404,12 @@ namespace ApplicationLayer.Services
                         ItemDimensions = f.ItemDimensions,
                         NumberOfDoors = f.NumberOfDoors,
                         SpecialFeatures = f.SpecialFeatures,
-                        isLiked =  _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), f.ID, "Fridges").Result,
+                        isLiked = _servicesInstanceProvider.GetWishingListServiceInstance().HasUserLiked(_userService.GetUserId(), f.ID, "Fridges").Result,
                         CategoryName = f.Category.Name,
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", fridge.Category?.Name, fridge.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Appliances", fridge.Category?.Name, fridge.ID);
 
                 var discountValue = string.Empty;
 
@@ -445,7 +443,8 @@ namespace ApplicationLayer.Services
                     CategoryName = fridge.Category.Name,
                     RelatedFridges = relatedFridges,
                     SimilarPriceFridges = similarPriceFridges,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -469,7 +468,7 @@ namespace ApplicationLayer.Services
 
             if (Fridge != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Fridges", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "Fridges");
 
                 if (comments.Any())
                 {

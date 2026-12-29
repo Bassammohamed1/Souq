@@ -1,6 +1,6 @@
 ﻿using X.PagedList;
 
-namespace Souq.Models.Cart_Orders
+namespace DomainLayer.Models.Cart_Orders
 {
     public class CartViewModel
     {

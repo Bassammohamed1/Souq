@@ -6,7 +6,7 @@ using PresentationLayer.ViewModels.ItemVMs;
 
 namespace PresentationLayer.Controllers
 {
-    [Authorize(Roles = "User")]
+    [AllowAnonymous]
     public class ElectronicsController : Controller
     {
         private readonly IElectronicsService _electronics;

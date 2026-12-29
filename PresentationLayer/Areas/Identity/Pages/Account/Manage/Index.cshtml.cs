@@ -8,7 +8,6 @@ using DomainLayer.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Souq.Models;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Encodings.Web;

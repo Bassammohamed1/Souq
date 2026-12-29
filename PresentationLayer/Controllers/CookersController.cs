@@ -1,5 +1,4 @@
 ﻿using ApplicationLayer.Interfaces.ServicesInterfaces;
-using ApplicationLayer.Services;
 using DomainLayer.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +8,6 @@ using PresentationLayer.ViewModels.ItemVMs;
 
 namespace PresentationLayer.Controllers
 {
-    [AllowAnonymous]
     public class CookersController : Controller
     {
         private async Task CreateCategoriesSelectList()
@@ -30,12 +28,13 @@ namespace PresentationLayer.Controllers
             _departments = departments;
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            var result = _cooker.GetCookersWithRelatedOnes();
+            var result = await _cooker.GetCookersWithRelatedOnes();
 
             var cookersVM = new ItemViewModel<CookerViewModel>()
             {
@@ -118,6 +117,7 @@ namespace PresentationLayer.Controllers
             return View(cookersVM);
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> IndexAdmin(int? page)
         {
             var departments = await _departments.GetDepartments();
@@ -142,6 +142,7 @@ namespace PresentationLayer.Controllers
             return View();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
         public async Task<IActionResult> Add(Cooker data)
@@ -162,8 +163,8 @@ namespace PresentationLayer.Controllers
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id == null && id != 0)
-                throw new ArgumentNullException("Invalid id!!");
+            if (id <= 0)
+                throw new ArgumentNullException("ID must be a positive integer.");
 
             var Cooker = await _cooker.GetCooker(id);
 
@@ -176,6 +177,7 @@ namespace PresentationLayer.Controllers
             throw new ArgumentNullException("Invalid id!!");
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
         public async Task<IActionResult> Update(Cooker data)
@@ -196,8 +198,8 @@ namespace PresentationLayer.Controllers
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id == null && id != 0)
-                throw new ArgumentNullException("Invalid id!!");
+            if (id <= 0)
+                throw new ArgumentNullException("ID must be a positive integer.");
 
             var Cooker = await _cooker.GetCooker(id);
 
@@ -207,6 +209,7 @@ namespace PresentationLayer.Controllers
                 throw new ArgumentNullException("Invalid id!!");
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
         public async Task<IActionResult> Delete(Cooker data)
@@ -216,6 +219,7 @@ namespace PresentationLayer.Controllers
             return RedirectToAction(nameof(IndexAdmin));
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Cookers()
         {
             var departments = await _departments.GetDepartments();
@@ -224,6 +228,7 @@ namespace PresentationLayer.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Brands(string? orderIndex, int? page, string name, bool? des)
         {
             if (!string.IsNullOrEmpty(name))
@@ -250,6 +255,7 @@ namespace PresentationLayer.Controllers
             return RedirectToAction("Index");
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Discounted(string? orderIndex, int? page, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -270,6 +276,7 @@ namespace PresentationLayer.Controllers
             return View("Cookers", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> TopRated(string? orderIndex, int? page, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -290,6 +297,7 @@ namespace PresentationLayer.Controllers
             return View("Cookers", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Latest(string? orderIndex, int? page, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -310,6 +318,7 @@ namespace PresentationLayer.Controllers
             return View("Cookers", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> PriceFilter(string? orderIndex, int? page, int price1, int price2, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -332,12 +341,13 @@ namespace PresentationLayer.Controllers
             return View("Cookers", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id != null && id != 0)
+            if (id > 0)
             {
                 var result = await _cooker.GetCookerDetails(id);
 
@@ -416,6 +426,7 @@ namespace PresentationLayer.Controllers
                             RateCount = c.RateCount
                         }),
                         Comments = result.Comments,
+                        CommentsCount = result.CommentsCount,
                         Offers = result.Offers,
                         BOGOGet = result.BOGOGet,
                         StarCounts = result.StarCounts,
@@ -432,12 +443,13 @@ namespace PresentationLayer.Controllers
             return RedirectToAction("Index");
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> AllCookerComments(int id)
         {
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id != null && id != 0)
+            if (id > 0)
             {
                 var result = await _cooker.GetCookerAllComments(id);
 

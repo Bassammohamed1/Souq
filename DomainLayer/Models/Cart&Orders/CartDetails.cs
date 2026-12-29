@@ -1,10 +1,11 @@
-﻿using DomainLayer.Models;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Souq.Models.Cart_Orders
+namespace DomainLayer.Models.Cart_Orders
 {
     public class CartDetails
     {
+        [Key]
         public int Id { get; set; }
         public int Quantity { get; set; }
         public double Price { get; set; }

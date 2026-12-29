@@ -34,15 +34,14 @@ namespace ApplicationLayer.Services
         {
             if (!string.IsNullOrEmpty(key))
             {
-                var departmentId = (await _unitOfWork.Departments.GetByName(key)).ID;
+                var departmentId = (await _unitOfWork.Departments.GetByPredicate(d => d.Name.ToLower() == key.ToLower())).ID;
 
                 if (departmentId != null)
                 {
-                    var categoryIds = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(departmentId)
+                    var categoryIds = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == departmentId))
                         .Select(cd => cd.CategoryId).ToList();
 
-                    return (await _unitOfWork.Categories.GetAll())
-                         .Where(c => categoryIds.Contains(c.ID));
+                    return await _unitOfWork.Categories.GetAllByPredicate(c => categoryIds.Contains(c.ID));
                 }
 
                 throw new ArgumentException("Invalid department name.");
@@ -53,7 +52,8 @@ namespace ApplicationLayer.Services
 
         public async Task<List<int>> GetCategoryDepartments(int id)
         {
-            return await _unitOfWork.Categories.GetCategoryDepartments(id);
+            return (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.CategoryId == id))
+                .Select(cd => cd.DepartmentId).ToList();
         }
 
         public async Task<IQueryable<Item>> GetCategoryItems(Category category)
@@ -75,11 +75,11 @@ namespace ApplicationLayer.Services
                     dbImage = stream.ToArray()
                 };
 
-                var result = await _unitOfWork.Categories.AddCategory(category, data.DepartmentsIds);
+                var addedCategory = await _unitOfWork.Categories.AddCategory(category, data.DepartmentsIds);
 
-                await _unitOfWork.Commit();
+                var result = await _unitOfWork.Commit();
 
-                return result is not null ? new Result() { Success = true } :
+                return addedCategory is not null && result > 0 ? new Result() { Success = true } :
                     new Result()
                     {
                         Success = false,
@@ -107,11 +107,11 @@ namespace ApplicationLayer.Services
                     dbImage = stream.ToArray()
                 };
 
-                var result = await _unitOfWork.Categories.UpdateCategory(category, data.DepartmentsIds);
+                var updatedCategory = await _unitOfWork.Categories.UpdateCategory(category, data.DepartmentsIds);
 
-                await _unitOfWork.Commit();
+                var result = await _unitOfWork.Commit();
 
-                return result is not null ? new Result() { Success = true } :
+                return updatedCategory is not null && result > 0 ? new Result() { Success = true } :
                     new Result()
                     {
                         Success = false,
@@ -128,11 +128,11 @@ namespace ApplicationLayer.Services
 
         public async Task<Result> Delete(Category data)
         {
-            var result = _unitOfWork.Categories.Delete(data);
+            var deletedCategory = _unitOfWork.Categories.Delete(data);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true } :
+            return deletedCategory is not null && result > 0 ? new Result() { Success = true } :
                    new Result()
                    {
                        Success = false,

@@ -26,6 +26,7 @@ namespace PresentationLayer.ViewModels
         public IEnumerable<MobilePhoneViewModel>? RelatedPhones { get; set; }
         public IEnumerable<MobilePhoneViewModel>? SimilarPricePhones { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

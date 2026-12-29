@@ -20,9 +20,8 @@ namespace ApplicationLayer.Services
         {
             var departments = await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetDepartments();
 
-            var items = await _items.GetItems(1, int.MaxValue);
-            var latestItems = items.OrderByDescending(i => i.AddedOn).Take(8).OrderBy(i => Guid.NewGuid());
-            var featuredItems = items.OrderByDescending(i => i.Rate).Take(8).OrderBy(i => Guid.NewGuid());
+            var latestItems = (await _items.GetItems(1, 8, null, "AddedOn", true)).OrderBy(i => Guid.NewGuid());
+            var featuredItems = (await _items.GetItems(1, 8, null, "Rate", true)).OrderBy(i => Guid.NewGuid());
 
             var offers = (await _servicesInstanceProvider.GetOffersServiceInstance().GetAllOffers())
                 .Where(o => o.OfferType != OfferType.PromoCode);
@@ -46,8 +45,7 @@ namespace ApplicationLayer.Services
             int pageNumber = page ?? 1;
             int pageSize = 9;
 
-            var allItems = (await _items.GetItems(1, int.MaxValue))
-                .Where(i => i.Category?.Name == categoryName);
+            var allItems = await _items.GetItems(1, int.MaxValue, i => i.Category.Name == categoryName, null, null);
 
             allItems = _items.SortItems(allItems, orderIndex ?? "ID", false);
 
@@ -76,7 +74,7 @@ namespace ApplicationLayer.Services
             };
 
             var adjusted = key.Split(' ');
-            var items = await _items.GetItems(1, int.MaxValue);
+            var items = await _items.GetItems(1, int.MaxValue, null, null, null);
 
             foreach (var word in adjusted)
             {
@@ -89,9 +87,9 @@ namespace ApplicationLayer.Services
                 var totalPages = (int)Math.Ceiling(filterDTO.MatchedItems.Count() / (double)pageSize);
                 filterDTO.TotalPages = totalPages;
 
-                filterDTO.MatchedItems = filterDTO.MatchedItems
-                    .OrderBy(i => i.GetType().GetProperty(orderIndex ?? "ID").GetValue(i, null))
-                    .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                var sortedMatchedItems = _items.SortItems(filterDTO.MatchedItems, orderIndex ?? "ID", false);
+
+                filterDTO.MatchedItems = _items.PaginateItems(sortedMatchedItems, pageNumber, pageSize);
 
                 return filterDTO;
             }
@@ -111,9 +109,9 @@ namespace ApplicationLayer.Services
                             var totalPages = (int)Math.Ceiling(matched.Count() / (double)pageSize);
                             filterDTO.TotalPages = totalPages;
 
-                            filterDTO.MatchedItems = matched
-                                .OrderBy(i => i.GetType().GetProperty(orderIndex ?? "ID").GetValue(i, null))
-                                .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                            var sortedMatchedItems = _items.SortItems(matched, orderIndex ?? "ID", false);
+
+                            filterDTO.MatchedItems = _items.PaginateItems(sortedMatchedItems, pageNumber, pageSize);
 
                             return filterDTO;
                         }
@@ -136,9 +134,9 @@ namespace ApplicationLayer.Services
                             var totalPages = (int)Math.Ceiling(matched.Count() / (double)pageSize);
                             filterDTO.TotalPages = totalPages;
 
-                            filterDTO.MatchedItems = matched
-                                .OrderBy(i => i.GetType().GetProperty(orderIndex ?? "ID").GetValue(i, null))
-                                .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                            var sortedMatchedItems = _items.SortItems(matched, orderIndex ?? "ID", false);
+
+                            filterDTO.MatchedItems = _items.PaginateItems(sortedMatchedItems, pageNumber, pageSize);
 
                             return filterDTO;
                         }

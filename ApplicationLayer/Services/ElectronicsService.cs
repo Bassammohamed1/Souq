@@ -34,7 +34,7 @@ namespace ApplicationLayer.Services
 
             var electronicsDepartment = (await _servicesInstanceProvider.GetDepartmentsServiceInstance().GetDepartment("Electronics")).Name;
 
-            var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers(electronicsDepartment, null, null);
+            var offers =await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers(electronicsDepartment, null, null);
 
             return new IndexDTO()
             {

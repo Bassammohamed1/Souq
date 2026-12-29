@@ -11,7 +11,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
-using Souq.Models;
 using DomainLayer.Models;
 
 namespace PresentationLayer.Areas.Identity.Pages.Account

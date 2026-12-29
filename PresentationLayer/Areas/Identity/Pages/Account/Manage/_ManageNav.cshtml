@@ -1,6 +1,5 @@
 ﻿@using DomainLayer.Models
 @using PresentationLayer.Areas.Identity.Pages.Account.Manage
-@using Souq.Models
 @inject SignInManager<AppUser> SignInManager
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();

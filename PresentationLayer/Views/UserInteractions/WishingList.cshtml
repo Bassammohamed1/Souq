@@ -63,7 +63,7 @@
                                     <div class="wishList-counter-box">
                                         <a onclick="removeFromCart(@item.ItemId, '@item.ItemType')" class="wishList-icon-btn"><i class="bi bi-trash3"></i></a>
                                         <span class="wishList-count">@item.Quantity</span>
-                                        <a onclick="addToCart(@item.ItemId, '@item.ItemType',1)" class="wishList-icon-btn"><i class="bi bi-plus"></i></a>
+                                        <a onclick="addToCart(@item.ItemId, '@item.ItemType', 1)" class="wishList-icon-btn"><i class="bi bi-plus"></i></a>
                                     </div>
                                 }
                                 <a class="btn bg-black text-light ms-5" style="width:120px" asp-action="RemoveItemFromWishList" asp-route-itemId=@item.ItemId asp-route-itemType="@item.ItemType">

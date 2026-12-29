@@ -9,7 +9,6 @@ using PresentationLayer.ViewModels.ItemVMs;
 
 namespace PresentationLayer.Controllers
 {
-    [AllowAnonymous]
     public class AirConditionersController : Controller
     {
         private async Task CreateCategoriesSelectList()
@@ -30,12 +29,13 @@ namespace PresentationLayer.Controllers
             _departments = departments;
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            var result = _airConditioner.GetAirConditionersWithRelatedOnes();
+            var result = await _airConditioner.GetAirConditionersWithRelatedOnes();
 
             var airConditionersVM = new ItemViewModel<AirConditionerViewModel>()
             {
@@ -106,6 +106,7 @@ namespace PresentationLayer.Controllers
             return View(airConditionersVM);
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> IndexAdmin(int? page)
         {
             var departments = await _departments.GetDepartments();
@@ -130,6 +131,7 @@ namespace PresentationLayer.Controllers
             return View();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
         public async Task<IActionResult> Add(AirConditioner data)
@@ -150,8 +152,8 @@ namespace PresentationLayer.Controllers
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id == null && id != 0)
-                throw new ArgumentNullException("Invalid id!!");
+            if (id <= 0)
+                throw new ArgumentNullException("ID must be a positive integer.");
 
             var AirConditioner = await _airConditioner.GetAirConditioner(id);
 
@@ -164,6 +166,7 @@ namespace PresentationLayer.Controllers
             throw new ArgumentNullException("Invalid id!!");
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
         public async Task<IActionResult> Update(AirConditioner data)
@@ -184,8 +187,8 @@ namespace PresentationLayer.Controllers
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id == null && id != 0)
-                throw new ArgumentNullException("Invalid id!!");
+            if (id <= 0)
+                throw new ArgumentNullException("ID must be a positive integer.");
 
             var AirConditioner = await _airConditioner.GetAirConditioner(id);
 
@@ -195,6 +198,7 @@ namespace PresentationLayer.Controllers
                 throw new ArgumentNullException("Invalid id!!");
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
         public async Task<IActionResult> Delete(AirConditioner data)
@@ -204,6 +208,7 @@ namespace PresentationLayer.Controllers
             return RedirectToAction(nameof(IndexAdmin));
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> AirConditioners()
         {
             var departments = await _departments.GetDepartments();
@@ -212,6 +217,7 @@ namespace PresentationLayer.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Brands(string? orderIndex, int? page, string name, bool? des)
         {
             if (!string.IsNullOrEmpty(name))
@@ -238,6 +244,7 @@ namespace PresentationLayer.Controllers
             return RedirectToAction("Index");
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Discounted(string? orderIndex, int? page, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -258,6 +265,7 @@ namespace PresentationLayer.Controllers
             return View("AirConditioners", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> TopRated(string? orderIndex, int? page, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -278,6 +286,7 @@ namespace PresentationLayer.Controllers
             return View("AirConditioners", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Latest(string? orderIndex, int? page, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -298,6 +307,7 @@ namespace PresentationLayer.Controllers
             return View("AirConditioners", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> PriceFilter(string? orderIndex, int? page, int price1, int price2, bool? des)
         {
             var departments = await _departments.GetDepartments();
@@ -320,12 +330,13 @@ namespace PresentationLayer.Controllers
             return View("AirConditioners", data);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id != null && id != 0)
+            if (id > 0)
             {
                 var result = await _airConditioner.GetAirConditionerDetails(id);
 
@@ -392,6 +403,7 @@ namespace PresentationLayer.Controllers
                              RateCount = a.RateCount
                          }),
                         Comments = result.Comments,
+                        CommentsCount = result.CommentsCount,
                         Offers = result.Offers,
                         BOGOGet = result.BOGOGet,
                         StarCounts = result.StarCounts,
@@ -408,12 +420,13 @@ namespace PresentationLayer.Controllers
             return RedirectToAction("Index");
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> AllAirConditionerComments(int id)
         {
             var departments = await _departments.GetDepartments();
             ViewData["Departments"] = departments;
 
-            if (id != null && id != 0)
+            if (id > 0)
             {
                 var result = await _airConditioner.GetAirConditionerAllComments(id);
 

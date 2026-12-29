@@ -32,6 +32,7 @@ namespace PresentationLayer.ViewModels
         public IEnumerable<CookerViewModel>? RelatedCookers { get; set; }
         public IEnumerable<CookerViewModel>? SimilarPriceCookers { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

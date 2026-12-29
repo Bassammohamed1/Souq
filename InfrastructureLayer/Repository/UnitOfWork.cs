@@ -1,6 +1,8 @@
 ﻿using DomainLayer.Interfaces;
 using DomainLayer.Models;
+using DomainLayer.Models.Cart_Orders;
 using DomainLayer.Models.Chat;
+using DomainLayer.Models.Wishing_List;
 using InfrastructureLayer.Data;
 
 namespace InfrastructureLayer.Repository
@@ -13,7 +15,7 @@ namespace InfrastructureLayer.Repository
         {
             _context = context;
             Categories = new CategoriesRepository(_context);
-            CategoryDepartments = new CategoryDepartmentsRepository(_context);
+            CategoryDepartments = new Repository<CategoryDepartments>(_context);
             Departments = new Repository<Department>(_context);
             Items = new ItemsRepository(_context);
             AirConditioners = new Repository<AirConditioner>(_context);
@@ -25,17 +27,20 @@ namespace InfrastructureLayer.Repository
             VideoGames = new Repository<VideoGame>(_context);
             MobilePhones = new Repository<MobilePhone>(_context);
             WashingMachines = new Repository<WashingMachine>(_context);
-            Comments = new CommentsRepository(_context);
+            Comments = new Repository<Comment>(_context);
             Rates = new Repository<Rate>(_context);
-            WishLists = new WishListRepository(_context);
+            WishLists = new Repository<WishingList>(_context);
+            WishListDetails = new Repository<WishingListDetails>(_context);
             Orders = new OrdersRepository(_context);
-            Offers = new OffersRepository(_context);
-            Carts = new CartRepository(_context);
+            OrderDetails = new Repository<OrderDetails>(_context);
+            Offers = new Repository<Offer>(_context);
+            ShoppingCarts = new Repository<ShoppingCart>(_context);
+            CartDetails = new Repository<CartDetails>(_context);
             Chats = new Repository<ChatMessage>(_context);
         }
 
         public ICategoriesRepository Categories { get; private set; }
-        public ICategoryDepartmentsRepository CategoryDepartments { get; private set; }
+        public IRepository<CategoryDepartments> CategoryDepartments { get; private set; }
         public IRepository<Department> Departments { get; private set; }
         public IItemsRepository Items { get; private set; }
         public IRepository<AirConditioner> AirConditioners { get; private set; }
@@ -47,20 +52,23 @@ namespace InfrastructureLayer.Repository
         public IRepository<VideoGame> VideoGames { get; private set; }
         public IRepository<MobilePhone> MobilePhones { get; private set; }
         public IRepository<WashingMachine> WashingMachines { get; private set; }
-        public ICommentsRepository Comments { get; private set; }
+        public IRepository<Comment> Comments { get; private set; }
         public IRepository<Rate> Rates { get; private set; }
-        public IWishListRepository WishLists { get; private set; }
-        public ICartRepository Carts { get; private set; }
+        public IRepository<WishingList> WishLists { get; private set; }
+        public IRepository<WishingListDetails> WishListDetails { get; private set; }
+        public IRepository<ShoppingCart> ShoppingCarts { get; }
+        public IRepository<CartDetails> CartDetails { get; }
         public IOrdersRepository Orders { get; private set; }
-        public IOffersRepository Offers { get; private set; }
+        public IRepository<OrderDetails> OrderDetails { get; private set; }
+        public IRepository<Offer> Offers { get; private set; }
         public IRepository<ChatMessage> Chats { get; private set; }
 
-        public async Task Commit()
+        public async Task<int> Commit()
         {
-            await _context.SaveChangesAsync();
+            return await _context.SaveChangesAsync();
         }
 
-        public async Task Dispose()
+        async void IDisposable.Dispose()
         {
             await _context.DisposeAsync();
         }

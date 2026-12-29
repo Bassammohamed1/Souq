@@ -1,9 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DomainLayer.Models
 {
     public class Rate
     {
+        [Key]
         public int Id { get; set; }
         public double Value { get; set; }
         public string UserId { get; set; }

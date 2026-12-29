@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.HeadPhones.GetById(id);
         }
 
-        public IEnumerable<HeadPhone> GetHeadPhones(int pageNumber, int pageSize)
+        public async Task<IEnumerable<HeadPhone>> GetHeadPhones(int pageNumber, int pageSize)
         {
-            return _unitOfWork.HeadPhones.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.HeadPhones.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(HeadPhone headPhone)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await headPhone.clientFile.CopyToAsync(stream);
             headPhone.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.HeadPhones.Add(headPhone);
+            var addedHeadPhone = await _unitOfWork.HeadPhones.Add(headPhone);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedHeadPhone is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await headPhone.clientFile.CopyToAsync(stream);
             headPhone.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.HeadPhones.Update(headPhone);
+            var updatedHeadPhone = _unitOfWork.HeadPhones.Update(headPhone);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedHeadPhone is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(HeadPhone headPhone)
         {
-            var result = _unitOfWork.HeadPhones.Delete(headPhone);
+            var deletededHeadPhone = _unitOfWork.HeadPhones.Delete(headPhone);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletededHeadPhone is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<HeadPhoneDTO> GetHeadPhonesWithRelatedOnes()
+        public async Task<ItemDTO<HeadPhoneDTO>> GetHeadPhonesWithRelatedOnes()
         {
-            var headPhonesCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<HeadPhone>();
+            var headPhonesCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<HeadPhone>();
 
             var discountedHeadPhones = _servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<HeadPhone>(1, 10, "ID", false).ToList().
                 Select(h => new HeadPhoneDTO
@@ -341,7 +341,7 @@ namespace ApplicationLayer.Services
 
             if (headPhone != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "HeadPhones", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "HeadPhones");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "HeadPhones")).Count();
 
@@ -349,8 +349,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "HeadPhones");
 
-                var similarPriceHeadPhones = (await _unitOfWork.HeadPhones.GetAll())
-                    .Where(h => h.Price == headPhone.Price || Math.Abs(h.Price - headPhone.Price) <= 1000)
+                var similarPriceHeadPhones = (await _unitOfWork.HeadPhones.GetAllByPredicate(h => h.Price == headPhone.Price || Math.Abs(h.Price - headPhone.Price) <= 1000))
                     .Select(h => new HeadPhoneDTO
                     {
                         Id = h.ID,
@@ -370,8 +369,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedHeadPhones = (await _unitOfWork.HeadPhones.GetAll())
-                    .Where(h => h.CategoryId == headPhone.CategoryId).Take(10)
+                var relatedHeadPhones = (await _unitOfWork.HeadPhones.GetAllByPredicate(1, 10, h => h.CategoryId == headPhone.CategoryId))
                     .Select(h => new HeadPhoneDTO
                     {
                         Id = h.ID,
@@ -391,7 +389,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Electronics", headPhone.Category?.Name, headPhone.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Electronics", headPhone.Category?.Name, headPhone.ID);
 
                 var discountValue = string.Empty;
 
@@ -423,7 +421,8 @@ namespace ApplicationLayer.Services
                     CategoryName = headPhone.Category.Name,
                     RelatedHeadPhones = relatedHeadPhones,
                     SimilarPriceHeadPhones = similarPriceHeadPhones,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -447,7 +446,7 @@ namespace ApplicationLayer.Services
 
             if (HeadPhone != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "HeadPhones", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "HeadPhones");
 
                 if (comments.Any())
                 {

@@ -3,6 +3,7 @@ using ApplicationLayer.Interfaces.ServicesInterfaces;
 using DomainLayer.Interfaces;
 using DomainLayer.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using System.Reflection;
 
 namespace ApplicationLayer.Services
@@ -21,9 +22,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.Items.FindItemByID(ID);
         }
 
-        public async Task<IEnumerable<Item>> GetItems(int pageNumber, int pageSize)
+        public async Task<IEnumerable<Item>> GetItems(int pageNumber, int pageSize, Expression<Func<Item, bool>>? predicate, string? orderKey, bool? des)
         {
-            return await _unitOfWork.Items.GetAllItems(pageNumber, pageSize);
+            return await _unitOfWork.Items.GetAllItems(pageNumber, pageSize, predicate, orderKey, des);
         }
 
         public async Task<IEnumerable<Item>> GetFilteredItems(List<string> selectedFilters, int pageNumber, int pageSize)
@@ -97,11 +98,11 @@ namespace ApplicationLayer.Services
             return items.Skip((pageNumber - 1) * pageSize).Take(pageSize);
         }
 
-        public IEnumerable<Category> GetItemCategories<T>() where T : Item
+        public async Task<IEnumerable<Category>> GetItemCategories<T>() where T : Item
         {
-            var categoryIds = _unitOfWork.Categories.GetCategoryIDsFromExpression<T>();
+            var categoryIds = await _unitOfWork.Categories.GetCategoryIDs<T>();
 
-            var categories = _unitOfWork.Categories.GetAllByIDs(categoryIds);
+            var categories = await _unitOfWork.Categories.GetAllByPredicate(c => categoryIds.Contains(c.ID));
 
             return categories.Any() ? categories : Enumerable.Empty<Category>();
         }
@@ -110,12 +111,12 @@ namespace ApplicationLayer.Services
         {
             if (!string.IsNullOrEmpty(key))
             {
-                var department = await _unitOfWork.Departments.GetByName(key);
+                var department = await _unitOfWork.Departments.GetByPredicate(d => d.Name == key);
 
-                var itemsCategoriesId = _unitOfWork.CategoryDepartments.GetAllCategoryDepartmentsWithDepartmentID(department.ID)
+                var itemsCategoriesId = (await _unitOfWork.CategoryDepartments.GetAllByPredicate(cd => cd.DepartmentId == department.ID))
                     .Select(c => c.CategoryId);
 
-                return _unitOfWork.Categories.GetAllByIDs(itemsCategoriesId);
+                return await _unitOfWork.Categories.GetAllByPredicate(c => itemsCategoriesId.Contains(c.ID));
             }
 
             throw new ArgumentException();
@@ -126,14 +127,15 @@ namespace ApplicationLayer.Services
             int pageNumber = page ?? 1;
             int pageSize = 10;
 
-            var allItems = await this.GetItems(1, int.MaxValue);
+            var items = await _unitOfWork.Items.GetAllItems(1, int.MaxValue, null, orderIndex ?? "ID", des ?? false);
 
-            var totalPages = (int)Math.Ceiling(allItems.Count() / (double)pageSize);
+            var totalPages = (int)Math.Ceiling(items.Count() / (double)pageSize);
+
+            var sortedItems = _unitOfWork.Items.PaginateItems(items, pageNumber, pageSize);
 
             return new ProductsDTO()
             {
-                Items = this.SortItems(allItems, orderIndex ?? "ID", des ?? false)
-                .Skip((pageNumber - 1) * pageSize).Take(pageSize),
+                Items = sortedItems,
                 CurrentPage = pageNumber,
                 TotalPages = totalPages,
                 OrderIndex = orderIndex ?? "ID",
@@ -152,10 +154,13 @@ namespace ApplicationLayer.Services
 
             var totalPages = (int)Math.Ceiling(filteredItems.Count() / (double)pageSize);
 
+            var items = _unitOfWork.Items.SortItems(filteredItems, orderIndex ?? "ID", des ?? true);
+
+            var paginatedItems = _unitOfWork.Items.PaginateItems(items, pageNumber, pageSize);
+
             return new ProductsDTO()
             {
-                Items = _unitOfWork.Items.SortItems(filteredItems, orderIndex ?? "ID", des ?? false)
-                .Skip((pageNumber - 1) * pageSize).Take(pageSize),
+                Items = paginatedItems,
                 CurrentPage = pageNumber,
                 TotalPages = totalPages,
                 SelectedFilters = data.SelectedFilters,
@@ -185,32 +190,22 @@ namespace ApplicationLayer.Services
 
         public IQueryable<T> GetLatestItems<T>(int pageNumber, int pageSize, string orderKey, bool desOrder) where T : Item
         {
-            return desOrder ? _unitOfWork.Items.GetLatestItemsDesOrder<T>(pageNumber, pageSize, orderKey) :
-                 _unitOfWork.Items.GetLatestItemsAesOrder<T>(pageNumber, pageSize, orderKey);
+            return _unitOfWork.Items.GetLatestItemsWithOrder<T>(pageNumber, pageSize, orderKey, desOrder);
         }
 
         public IQueryable<T> GetDiscountedItems<T>(int pageNumber, int pageSize, string orderKey, bool desOrder) where T : Item
         {
             if (!string.IsNullOrEmpty(orderKey))
             {
-                IQueryable<T> data;
-
                 var items = _unitOfWork.Items.ItemDbSet<T>();
 
-                if (desOrder)
-                {
-                    data = items.Where(i => EF.Property<bool>(i, "IsDiscounted")).Include("Category")
-                      .OrderByDescending(i => EF.Property<object>(i, orderKey))
-                      .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-                }
-                else
-                {
-                    data = items.Where(i => EF.Property<bool>(i, "IsDiscounted")).Include("Category")
-                      .OrderBy(i => EF.Property<object>(i, orderKey))
-                      .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-                }
+                items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, i => EF.Property<bool>(i, "IsDiscounted"));
 
-                return data.Any() ? data : Enumerable.Empty<T>().AsQueryable();
+                items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                return items;
             }
 
             else
@@ -221,23 +216,15 @@ namespace ApplicationLayer.Services
         {
             if (!string.IsNullOrEmpty(orderKey))
             {
-                IQueryable<T> data;
-
                 var items = _unitOfWork.Items.ItemDbSet<T>();
 
-                if (desOrder)
-                {
-                    data = items.Where(i => EF.Property<double>(i, "Rate") >= 3.5).Include("Category")
-                        .OrderByDescending(i => EF.Property<object>(i, orderKey))
-                        .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-                }
-                else
-                {
-                    data = items.Where(i => EF.Property<double>(i, "Rate") >= 3.5).Include("Category")
-                        .OrderBy(i => EF.Property<object>(i, orderKey))
-                        .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-                }
-                return data.Any() ? data : Enumerable.Empty<T>().AsQueryable();
+                items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, i => EF.Property<double>(i, "Rate") >= 3.5);
+
+                items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                return items;
             }
             else
                 throw new ArgumentException();
@@ -245,7 +232,7 @@ namespace ApplicationLayer.Services
 
         public IQueryable<T> GetItemsFilteredByPrice<T>(int price1, int price2, int pageNumber, int pageSize, string orderKey, bool desOrder) where T : Item
         {
-            var dbset = _unitOfWork.Items.ItemDbSet<T>();
+            var items = _unitOfWork.Items.ItemDbSet<T>();
 
             if (desOrder)
             {
@@ -253,12 +240,13 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var items = dbset.Where(mp => EF.Property<double>(mp, "Price") <= price1)
-                            .Include("Category")
-                            .OrderByDescending(m => EF.Property<object>(m, orderKey))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, i => EF.Property<double>(i, "Price") <= price1);
 
-                        return items.Any() ? items : Enumerable.Empty<T>().AsQueryable();
+                        items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                        items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                        return items;
                     }
                     else
                         throw new ArgumentException();
@@ -267,12 +255,13 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var items = dbset.Where(mp => EF.Property<double>(mp, "Price") >= price1 && EF.Property<double>(mp, "Price") <= price2)
-                            .Include("Category")
-                            .OrderByDescending(m => EF.Property<object>(m, orderKey))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, mp => EF.Property<double>(mp, "Price") >= price1 && EF.Property<double>(mp, "Price") <= price2);
 
-                        return items.Any() ? items : Enumerable.Empty<T>().AsQueryable();
+                        items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                        items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                        return items;
                     }
                     else
                         throw new ArgumentException();
@@ -281,12 +270,13 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var items = dbset.Where(mp => EF.Property<double>(mp, "Price") >= price1)
-                            .Include("Category")
-                            .OrderByDescending(m => EF.Property<object>(m, orderKey))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, i => EF.Property<double>(i, "Price") >= price1);
 
-                        return items.Any() ? items : Enumerable.Empty<T>().AsQueryable();
+                        items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                        items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                        return items;
                     }
                     else
                         throw new ArgumentException();
@@ -300,12 +290,13 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var items = dbset.Where(mp => EF.Property<double>(mp, "Price") <= price1)
-                            .Include("Category")
-                            .OrderBy(m => EF.Property<object>(m, orderKey))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, mp => EF.Property<double>(mp, "Price") <= price1);
 
-                        return items.Any() ? items : Enumerable.Empty<T>().AsQueryable();
+                        items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                        items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                        return items;
                     }
                     else
                         throw new ArgumentException();
@@ -314,12 +305,13 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var items = dbset.Where(mp => EF.Property<double>(mp, "Price") >= price1 && EF.Property<double>(mp, "Price") <= price2)
-                            .Include("Category")
-                            .OrderBy(m => EF.Property<object>(m, orderKey))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, mp => EF.Property<double>(mp, "Price") >= price1 && EF.Property<double>(mp, "Price") <= price2);
 
-                        return items.Any() ? items : Enumerable.Empty<T>().AsQueryable();
+                        items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                        items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                        return items;
                     }
                     else
                         throw new ArgumentException();
@@ -328,12 +320,13 @@ namespace ApplicationLayer.Services
                 {
                     if (!string.IsNullOrEmpty(orderKey))
                     {
-                        var items = dbset.Where(mp => EF.Property<double>(mp, "Price") >= price1)
-                            .Include("Category")
-                            .OrderBy(m => EF.Property<object>(m, orderKey))
-                            .Skip((pageNumber - 1) * pageSize).Take(pageSize);
+                        items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, mp => EF.Property<double>(mp, "Price") >= price1);
 
-                        return items.Any() ? items : Enumerable.Empty<T>().AsQueryable();
+                        items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                        items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                        return items;
                     }
                     else
                         throw new ArgumentException();
@@ -349,32 +342,18 @@ namespace ApplicationLayer.Services
             {
                 var items = _unitOfWork.Items.ItemDbSet<T>();
 
-                IQueryable<T> data;
-
-                var navCategory = _unitOfWork.Items.FindNavigation<T>("Category");
-
-                if (navCategory != null)
-                {
-                    items = items.AsNoTracking().Include("Category");
-                }
-
                 if (typeof(T).GetProperty("Category") != null)
                 {
-                    items = items.AsNoTracking()
-                        .Where(m => EF.Property<string>(EF.Property<object>(m, "Category"), "Name") == name);
+                    items = (IQueryable<T>)_unitOfWork.Items.FilterItems(items, m => EF.Property<string>(EF.Property<object>(m, "Category"), "Name") == name);
+
+                    items = (IQueryable<T>)_unitOfWork.Items.SortItems(items, orderKey, desOrder).AsQueryable();
+
+                    items = (IQueryable<T>)_unitOfWork.Items.PaginateItems(items, pageNumber, pageSize).AsQueryable();
+
+                    return items;
                 }
 
-                if (desOrder)
-                {
-                    data = items.AsNoTracking().OrderByDescending(m => EF.Property<object>(m, orderKey))
-                       .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-                }
-                else
-                {
-                    data = items.AsNoTracking().OrderBy(m => EF.Property<object>(m, orderKey))
-                       .Skip((pageNumber - 1) * pageSize).Take(pageSize);
-                }
-                return data.Any() ? data.AsQueryable() : Enumerable.Empty<T>().AsQueryable();
+                return Enumerable.Empty<T>().AsQueryable();
             }
             else
                 throw new NotImplementedException();
@@ -388,7 +367,7 @@ namespace ApplicationLayer.Services
             {
                 var max = await items.CountAsync();
 
-                var itemsList = _unitOfWork.Items.GetLatestItemsAesOrder<T>(1, max, "ID");
+                var itemsList = _unitOfWork.Items.GetLatestItemsWithOrder<T>(1, max, "ID", false);
                 var result = itemsList.AsNoTracking().Count();
 
                 return result;
@@ -433,29 +412,18 @@ namespace ApplicationLayer.Services
                 throw new ArgumentException();
         }
 
-        public async Task<IEnumerable<Comment>> GetItemComments(int id, string type, string key)
+        public async Task<IEnumerable<Comment>> GetItemComments(int id, string type)
         {
             var item = await _unitOfWork.Items.GetById(id);
 
             if (item is not null)
             {
-                if (key == "Default")
-                {
-                    var comments = (await _unitOfWork.Comments.GetAllComments())
-                        .Where(c => c.ItemId == id && c.ItemType == type)
-                        .OrderBy(c => c.CommentTime).Take(2);
+                var comments = (await _unitOfWork.Comments.GetAllByPredicate(c => c.ItemId == id && c.ItemType == type, "User"))
+                    .OrderBy(c => c.CommentTime);
 
-                    return comments.Any() ? comments : Enumerable.Empty<Comment>();
-                }
-                else if (key == "All")
-                {
-                    var comments = (await _unitOfWork.Comments.GetAllComments())
-                        .Where(c => c.ItemId == id && c.ItemType == type)
-                        .OrderBy(c => c.CommentTime);
-
-                    return comments.Any() ? comments : Enumerable.Empty<Comment>();
-                }
+                return comments.Any() ? comments : Enumerable.Empty<Comment>();
             }
+
             return Enumerable.Empty<Comment>().AsQueryable();
         }
 
@@ -465,11 +433,11 @@ namespace ApplicationLayer.Services
 
             if (item is not null)
             {
-                var rates = (await _unitOfWork.Rates.GetAll())
-                    .Where(r => r.ItemId == id && r.ItemType == type);
+                var rates = await _unitOfWork.Rates.GetAllByPredicate(r => r.ItemId == id && r.ItemType == type);
 
                 return rates.Any() ? rates : Enumerable.Empty<Rate>().AsQueryable();
             }
+
             return Enumerable.Empty<Rate>().AsQueryable();
         }
 
@@ -514,20 +482,15 @@ namespace ApplicationLayer.Services
             {
                 int[] valuesCount = new int[5];
 
-                var firstValue = (await _unitOfWork.Rates.GetAll())
-                    .Where(r => r.ItemId == id && r.ItemType == type && r.Value <= 1).Count();
+                var firstValue = (await _unitOfWork.Rates.GetAllByPredicate(r => r.ItemId == id && r.ItemType == type && r.Value <= 1)).Count();
 
-                var secondValue = (await _unitOfWork.Rates.GetAll())
-                    .Where(r => r.ItemId == id && r.ItemType == type && r.Value > 1 && r.Value <= 2).Count();
+                var secondValue = (await _unitOfWork.Rates.GetAllByPredicate(r => r.ItemId == id && r.ItemType == type && r.Value > 1 && r.Value <= 2)).Count();
 
-                var thirdValue = (await _unitOfWork.Rates.GetAll())
-                    .Where(r => r.ItemId == id && r.ItemType == type && r.Value > 2 && r.Value <= 3).Count();
+                var thirdValue = (await _unitOfWork.Rates.GetAllByPredicate(r => r.ItemId == id && r.ItemType == type && r.Value > 2 && r.Value <= 3)).Count();
 
-                var fourthValue = (await _unitOfWork.Rates.GetAll())
-                    .Where(r => r.ItemId == id && r.ItemType == type && r.Value > 3 && r.Value <= 4).Count();
+                var fourthValue = (await _unitOfWork.Rates.GetAllByPredicate(r => r.ItemId == id && r.ItemType == type && r.Value > 3 && r.Value <= 4)).Count();
 
-                var fifthValue = (await _unitOfWork.Rates.GetAll())
-                    .Where(r => r.ItemId == id && r.ItemType == type && r.Value > 4 && r.Value <= 5).Count();
+                var fifthValue = (await _unitOfWork.Rates.GetAllByPredicate(r => r.ItemId == id && r.ItemType == type && r.Value > 4 && r.Value <= 5)).Count();
 
                 valuesCount[0] = firstValue;
                 valuesCount[1] = secondValue;
@@ -540,9 +503,14 @@ namespace ApplicationLayer.Services
             return Array.Empty<int>();
         }
 
-        public IEnumerable<Item> SortItems(IEnumerable<Item> items, string key, bool des)
+        public IEnumerable<Item> SortItems(IEnumerable<Item> items, string key, bool asc)
         {
-            return _unitOfWork.Items.SortItems(items, key, des);
+            return _unitOfWork.Items.SortItems(items, key, asc);
+        }
+
+        public IEnumerable<Item> PaginateItems(IEnumerable<Item> items, int pageNumber, int pageSize)
+        {
+            return _unitOfWork.Items.PaginateItems(items, pageNumber, pageSize);
         }
 
         private async Task<IEnumerable<Item>> GetDepartmentItems(string name)

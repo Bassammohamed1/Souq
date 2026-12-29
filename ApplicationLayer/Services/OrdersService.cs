@@ -2,7 +2,7 @@
 using ApplicationLayer.Interfaces.ServicesInterfaces;
 using DomainLayer.Enums;
 using DomainLayer.Interfaces;
-using Souq.Models.Cart_Orders;
+using DomainLayer.Models.Cart_Orders;
 
 namespace ApplicationLayer.Services
 {
@@ -112,12 +112,14 @@ namespace ApplicationLayer.Services
         {
             if (!string.IsNullOrEmpty(userID))
             {
-                var previousUserOrder = await _unitOfWork.Orders.GetUserPendingOrder(userID);
+                var previousUserOrder = await _unitOfWork.Orders.GetByPredicate(o => o.UserID == userID && o.Status == OrderStatus.Pending);
 
                 if (previousUserOrder is not null)
                 {
-                    _unitOfWork.Orders.Delete(previousUserOrder);
-                    await _unitOfWork.Commit();
+                    var deletedOrder = _unitOfWork.Orders.Delete(previousUserOrder);
+
+                    if (deletedOrder is null)
+                        return null;
                 }
 
                 var userOrder = new Order()
@@ -126,20 +128,30 @@ namespace ApplicationLayer.Services
                     CreatedAt = DateTime.UtcNow,
                     Status = OrderStatus.Pending
                 };
-                await _unitOfWork.Orders.Add(userOrder);
+
+                var addedUserOrder = await _unitOfWork.Orders.Add(userOrder);
+
                 await _unitOfWork.Commit();
+
+                if (addedUserOrder is null)
+                    return null;
 
                 if (data is not null)
                 {
                     foreach (var order in data)
                     {
                         order.OrderID = userOrder.ID;
-                        await _unitOfWork.Orders.AddOrderDetails(order);
-                        await _unitOfWork.Commit();
+
+                        var addedOrder = await _unitOfWork.OrderDetails.Add(order);
+
+                        if (addedOrder is null)
+                            return null;
                     }
                 }
 
-                return userOrder;
+                var result = await _unitOfWork.Commit();
+
+                return result > 0 ? userOrder : null;
             }
             throw new InvalidOperationException();
         }
@@ -148,7 +160,7 @@ namespace ApplicationLayer.Services
         {
             var userID = _userService.GetUserId();
 
-            var userOrder = await _unitOfWork.Orders.GetUserPendingOrder(userID);
+            var userOrder = await _unitOfWork.Orders.GetByPredicate(o => o.UserID == userID && o.Status == OrderStatus.Pending);
 
             if (userOrder is not null)
             {
@@ -161,18 +173,16 @@ namespace ApplicationLayer.Services
 
         public async Task<Order> GetUserCurrentOrder(string userID)
         {
-            var userOrder = await _unitOfWork.Orders.GetUserPendingOrderWithDetails(userID);
-
-            return userOrder is not null ? userOrder : null;
+            return await _unitOfWork.Orders.GetByPredicate(o => o.UserID == userID && o.Status == OrderStatus.Pending, "OrderDetails");
         }
 
         public async Task<Order> GetUserCurrentOrderOrCreateIt(string userID)
         {
-            var order = await _unitOfWork.Orders.GetUserPendingOrderWithDetails(userID);
+            var order = await _unitOfWork.Orders.GetByPredicate(o => o.UserID == userID && o.Status == OrderStatus.Pending, "OrderDetails");
 
-            if (order == null)
+            if (order is null)
             {
-                var userCartItems = await _servicesInstanceProvider.GetCartServiceInstance().GetCartItems();
+                var userCartItems = (await _servicesInstanceProvider.GetCartServiceInstance().GetUserCart()).Carts;
 
                 var items = userCartItems
                     .Select(i => new OrderDetails

@@ -21,6 +21,7 @@ namespace ApplicationLayer.DTOs
         public IEnumerable<VideoGameDTO>? RelatedVideoGames { get; set; }
         public IEnumerable<VideoGameDTO>? SimilarPriceVideoGames { get; set; }
         public IEnumerable<Comment>? Comments { get; set; }
+        public int CommentsCount { get; set; }
         public IQueryable<Offer>? Offers { get; set; }
         public Item? BOGOGet { get; set; }
         public int[]? StarCounts { get; set; }

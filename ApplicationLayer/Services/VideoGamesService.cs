@@ -25,9 +25,9 @@ namespace ApplicationLayer.Services
             return await _unitOfWork.VideoGames.GetById(id);
         }
 
-        public IEnumerable<VideoGame> GetVideoGames(int pageNumber, int pageSize)
+        public async Task<IEnumerable<VideoGame>> GetVideoGames(int pageNumber, int pageSize)
         {
-            return _unitOfWork.VideoGames.GetAll(pageNumber, pageSize);
+            return await _unitOfWork.VideoGames.GetAll(pageNumber, pageSize);
         }
 
         public async Task<Result> Add(VideoGame videoGame)
@@ -36,11 +36,11 @@ namespace ApplicationLayer.Services
             await videoGame.clientFile.CopyToAsync(stream);
             videoGame.dbImage = stream.ToArray();
 
-            var result = await _unitOfWork.VideoGames.Add(videoGame);
+            var addedVideoGame = await _unitOfWork.VideoGames.Add(videoGame);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return addedVideoGame is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while adding." };
         }
 
@@ -50,27 +50,27 @@ namespace ApplicationLayer.Services
             await videoGame.clientFile.CopyToAsync(stream);
             videoGame.dbImage = stream.ToArray();
 
-            var result = _unitOfWork.VideoGames.Update(videoGame);
+            var updatedVideoGame = _unitOfWork.VideoGames.Update(videoGame);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return updatedVideoGame is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while updating." };
         }
 
         public async Task<Result> Delete(VideoGame videoGame)
         {
-            var result = _unitOfWork.VideoGames.Delete(videoGame);
+            var deletedVideoGame = _unitOfWork.VideoGames.Delete(videoGame);
 
-            await _unitOfWork.Commit();
+            var result = await _unitOfWork.Commit();
 
-            return result is not null ? new Result() { Success = true }
+            return deletedVideoGame is not null && result > 0 ? new Result() { Success = true }
                     : new Result() { Success = false, Error = "An error occured while deleting." };
         }
 
-        public ItemDTO<VideoGameDTO> GetVideoGamesWithRelatedOnes()
+        public async Task<ItemDTO<VideoGameDTO>> GetVideoGamesWithRelatedOnes()
         {
-            var videoGamesCategories = _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<VideoGame>();
+            var videoGamesCategories = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemCategories<VideoGame>();
 
             var discountedVideoGames = _servicesInstanceProvider.GetItemsServiceInstance().GetDiscountedItems<VideoGame>(1, 10, "ID", false).ToList().
                 Select(c => new VideoGameDTO
@@ -293,7 +293,7 @@ namespace ApplicationLayer.Services
 
             if (videoGame != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "VideoGames", "Default");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "VideoGames");
 
                 var rateCount = (await _servicesInstanceProvider.GetItemsServiceInstance().GetItemRates(id, "VideoGames")).Count();
 
@@ -301,8 +301,7 @@ namespace ApplicationLayer.Services
 
                 var totalQuantity = await _servicesInstanceProvider.GetCartServiceInstance().TotalItemQuantityInCart(id, "VideoGames");
 
-                var similarPriceVideoGames = (await _unitOfWork.VideoGames.GetAll())
-                    .Where(c => c.Price == videoGame.Price || Math.Abs(c.Price - videoGame.Price) <= 1000)
+                var similarPriceVideoGames = (await _unitOfWork.VideoGames.GetAllByPredicate(v => v.Price == videoGame.Price || Math.Abs(v.Price - videoGame.Price) <= 1000))
                     .Select(c => new VideoGameDTO
                     {
                         Id = c.ID,
@@ -316,8 +315,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var relatedVideoGames = (await _unitOfWork.VideoGames.GetAll())
-                    .Where(c => c.CategoryId == videoGame.CategoryId).Take(10)
+                var relatedVideoGames = (await _unitOfWork.VideoGames.GetAllByPredicate(1, 10, c => c.CategoryId == videoGame.CategoryId))
                     .Select(c => new VideoGameDTO
                     {
                         Id = c.ID,
@@ -331,7 +329,7 @@ namespace ApplicationLayer.Services
                         RateCount = rateCount
                     });
 
-                var offers = _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Video Games", videoGame.Category?.Name, videoGame.ID);
+                var offers = await _servicesInstanceProvider.GetOffersServiceInstance().GetOffers("Video Games", videoGame.Category?.Name, videoGame.ID);
 
                 var discountValue = string.Empty;
 
@@ -357,7 +355,8 @@ namespace ApplicationLayer.Services
                     CategoryName = videoGame.Category.Name,
                     RelatedVideoGames = relatedVideoGames,
                     SimilarPriceVideoGames = similarPriceVideoGames,
-                    Comments = comments,
+                    Comments = comments.Count() > 1 ? comments.Take(2) : comments,
+                    CommentsCount = comments?.Count() ?? 0,
                     Offers = offers,
                     BOGOGet = BOGOGetItem,
                     StarCounts = starCounts,
@@ -381,7 +380,7 @@ namespace ApplicationLayer.Services
 
             if (VideoGame != null)
             {
-                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "VideoGames", "All");
+                var comments = await _servicesInstanceProvider.GetItemsServiceInstance().GetItemComments(id, "VideoGames");
 
                 if (comments.Any())
                 {
